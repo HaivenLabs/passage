@@ -20,7 +20,7 @@
     "@types/react": "19.1.6",
     "@types/react-dom": "19.1.5",
     "jsdom": "25.0.1",
-    "typescript": "5.8.3",
+    "typescript": "6.0.3",
     "vitest": "3.2.6"
   }
 }
