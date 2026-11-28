@@ -1,0 +1,320 @@
+@layer haiven.tokens {
+  :root {
+    color-scheme: light;
+    --hv-color-pine: #12372f;
+    --hv-color-pine-rgb: 18 55 47;
+    --hv-color-pine-strong: #092815;
+    --hv-color-pine-strong-rgb: 9 40 21;
+    --hv-color-bone: #edf5ef;
+    --hv-color-bone-rgb: 237 245 239;
+    --hv-color-paper: #fbfdf9;
+    --hv-color-paper-rgb: 251 253 249;
+    --hv-color-charcoal: #10261c;
+    --hv-color-charcoal-rgb: 16 38 28;
+    --hv-color-muted: #567164;
+    --hv-color-muted-rgb: 86 113 100;
+    --hv-color-line: #d4e3d7;
+    --hv-color-line-rgb: 212 227 215;
+    --hv-color-focus: #137f6b;
+    --hv-color-danger: #a63a34;
+    --hv-color-success: #137f6b;
+    --hv-color-success-strong: #12372f;
+    --hv-color-success-soft: #dcefe4;
+    --hv-color-moss: #62a48f;
+    --hv-color-moss-rgb: 98 164 143;
+    --hv-color-ember: #b7a35f;
+
+    /* Campaign rating artwork is intentionally vivid but centrally owned. */
+    --hv-art-ff7a68: #ff7a68;
+    --hv-art-e8456b: #e8456b;
+    --hv-art-ffb45c: #ffb45c;
+    --hv-art-ff7859: #ff7859;
+    --hv-art-ffd66b: #ffd66b;
+    --hv-art-f3a94b: #f3a94b;
+    --hv-art-7ed6b2: #7ed6b2;
+    --hv-art-2fa58f: #2fa58f;
+    --hv-art-5d918a: #5d918a;
+    --hv-art-315759: #315759;
+    --hv-art-19383a: #19383a;
+    --hv-art-ffffff: #ffffff;
+    --hv-art-fff7e8: #fff7e8;
+    --hv-art-fff3d7: #fff3d7;
+    --hv-art-fff8ec: #fff8ec;
+    --hv-art-e97774: #e97774;
+    --hv-art-b94555: #b94555;
+    --hv-art-efa071: #efa071;
+    --hv-art-d36d61: #d36d61;
+    --hv-art-efc56d: #efc56d;
+    --hv-art-ce914d: #ce914d;
+    --hv-art-84c8a2: #84c8a2;
+    --hv-art-438d78: #438d78;
+    --hv-art-f1aaa4: #f1aaa4;
+    --hv-art-cc6f7a: #cc6f7a;
+    --hv-art-fff5df: #fff5df;
+    --hv-art-5b2733: #5b2733;
+    --hv-art-512a31: #512a31;
+    --hv-art-ffb4aa: #ffb4aa;
+    --hv-art-fff: #fff;
+    --hv-art-552c36: #552c36;
+    --hv-art-fff1dc: #fff1dc;
+    --hv-art-cf4e63: #cf4e63;
+    --hv-art-fff4df: #fff4df;
+    --hv-art-ff8bb5: #ff8bb5;
+    --hv-art-8d6cff: #8d6cff;
+    --hv-art-74d7ef: #74d7ef;
+    --hv-art-8f7cff: #8f7cff;
+    --hv-art-58e2e0: #58e2e0;
+    --hv-art-906dff: #906dff;
+    --hv-art-263a90: #263a90;
+    --hv-art-effaff: #effaff;
+    --hv-art-5038a8: #5038a8;
+    --hv-art-38278c: #38278c;
+    --hv-art-fffdf7: #fffdf7;
+    --hv-art-174f53: #174f53;
+    --hv-art-c9a24f: #c9a24f;
+    --hv-art-f36d5d: #f36d5d;
+    --hv-art-f8944e: #f8944e;
+    --hv-art-ffd34f: #ffd34f;
+    --hv-art-78cf94: #78cf94;
+    --hv-art-ffd84d: #ffd84d;
+    --hv-art-111827: #111827;
+    --hv-art-48a9c5: #48a9c5;
+    --hv-art-f46475: #f46475;
+    --hv-art-fff5a8: #fff5a8;
+    --hv-art-fff68e: #fff68e;
+    --hv-art-ffd43a: #ffd43a;
+    --hv-art-ffa200: #ffa200;
+    --hv-art-ee7000: #ee7000;
+    --hv-art-c54c00: #c54c00;
+    --hv-art-ff9668: #ff9668;
+    --hv-art-ff5232: #ff5232;
+    --hv-art-df1616: #df1616;
+    --hv-art-b00815: #b00815;
+    --hv-art-73000c: #73000c;
+    --hv-art-ff3a58: #ff3a58;
+    --hv-art-d60e2e: #d60e2e;
+    --hv-art-000000: #000000;
+    --hv-art-250407: #250407;
+    --hv-art-5a080d: #5a080d;
+    --hv-art-3d1e06: #3d1e06;
+    --hv-art-3d1810: #3d1810;
+    --hv-art-f87185: #f87185;
+    --hv-tint-haiven: #62a48f;
+    --hv-tint-heard: #64a48e;
+    --hv-tint-qurl: #64a48e;
+    --hv-tint-passage: #137f6b;
+    --hv-tint-compass: #62a48f;
+
+    --hv-surface-canvas: var(--hv-color-paper);
+    --hv-surface-canvas-rgb: var(--hv-color-paper-rgb);
+    --hv-surface-subtle: var(--hv-color-bone);
+    --hv-surface-subtle-rgb: var(--hv-color-bone-rgb);
+    --hv-surface-raised: #ffffff;
+    --hv-surface-raised-rgb: 255 255 255;
+    --hv-text-primary: var(--hv-color-charcoal);
+    --hv-text-primary-rgb: var(--hv-color-charcoal-rgb);
+    --hv-text-secondary: var(--hv-color-muted);
+    --hv-text-secondary-rgb: var(--hv-color-muted-rgb);
+    --hv-border-default: var(--hv-color-line);
+    --hv-action-primary: #137f6b;
+    --hv-action-primary-rgb: 19 127 107;
+    --hv-action-primary-hover: #12372f;
+    --hv-action-primary-hover-rgb: 18 55 47;
+    --hv-action-primary-soft: #dcefe4;
+    --hv-action-primary-soft-rgb: 220 239 228;
+    --hv-action-primary-foreground: #ffffff;
+
+    --hv-space-1: 0.25rem;
+    --hv-space-2: 0.5rem;
+    --hv-space-3: 0.75rem;
+    --hv-space-4: 1rem;
+    --hv-space-5: 1.5rem;
+    --hv-space-6: 2rem;
+    --hv-space-7: 3rem;
+    --hv-space-8: 4rem;
+    --hv-space-9: 6rem;
+
+    --hv-radius-sm: 0.5rem;
+    --hv-radius-md: 0.875rem;
+    --hv-radius-lg: 1.5rem;
+    --hv-radius-pill: 999px;
+    --hv-shadow-sm: 0 1px 2px rgb(8 37 31 / 0.08);
+    --hv-shadow-md: 0 18px 50px rgb(8 37 31 / 0.12);
+    --hv-shadow-focus: 0 0 0 3px rgb(19 127 107 / 0.32);
+
+    --hv-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --hv-font-display: Manrope, Inter, ui-sans-serif, system-ui, sans-serif;
+    --hv-weight-regular: 400;
+    --hv-weight-medium: 550;
+    --hv-weight-bold: 720;
+    --hv-leading-body: 1.6;
+    --hv-leading-heading: 1.02;
+    --hv-text-xs: 0.75rem;
+    --hv-text-sm: 0.875rem;
+    --hv-text-body: clamp(1rem, 0.97rem + 0.13vw, 1.125rem);
+    --hv-text-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.5rem);
+    --hv-text-h3: clamp(1.5rem, 1.28rem + 0.9vw, 2.15rem);
+    --hv-text-h2: clamp(2rem, 1.55rem + 1.9vw, 3.4rem);
+    --hv-text-display: clamp(3rem, 1.65rem + 5.4vw, 7.25rem);
+
+    --hv-motion-fast: 120ms;
+    --hv-motion-base: 220ms;
+    --hv-motion-slow: 420ms;
+    --hv-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --hv-content-max: 76rem;
+    --hv-content-gutter: clamp(1rem, 4vw, 3rem);
+    --hv-section-space: clamp(4.5rem, 10vw, 9rem);
+  }
+
+  [data-haiven-product="heard"] {
+    --hv-action-primary: #027a64;
+    --hv-action-primary-rgb: 2 122 100;
+    --hv-action-primary-hover: #17372f;
+    --hv-action-primary-hover-rgb: 23 55 47;
+    --hv-action-primary-soft: #dcefe4;
+    --hv-action-primary-soft-rgb: 220 239 228;
+    --hv-action-primary-foreground: #ffffff;
+    --hv-color-focus: #027a64;
+  }
+
+  [data-haiven-product="qurl"] {
+    --hv-action-primary: #64a48e;
+    --hv-action-primary-rgb: 100 164 142;
+    --hv-action-primary-hover: #0c372f;
+    --hv-action-primary-hover-rgb: 12 55 47;
+    --hv-action-primary-soft: #e1f0e8;
+    --hv-action-primary-soft-rgb: 225 240 232;
+    --hv-action-primary-foreground: #092815;
+    --hv-color-focus: #137f6b;
+  }
+
+  [data-haiven-product="passage"] {
+    --hv-action-primary: #12372f;
+    --hv-action-primary-rgb: 18 55 47;
+    --hv-action-primary-hover: #092815;
+    --hv-action-primary-hover-rgb: 9 40 21;
+    --hv-action-primary-soft: #dbe9e2;
+    --hv-action-primary-soft-rgb: 219 233 226;
+    --hv-action-primary-foreground: #ffffff;
+    --hv-color-focus: #12372f;
+  }
+
+  [data-haiven-product="compass"] {
+    --hv-action-primary: #137f6b;
+    --hv-action-primary-rgb: 19 127 107;
+    --hv-action-primary-hover: #12372f;
+    --hv-action-primary-hover-rgb: 18 55 47;
+    --hv-action-primary-soft: #dcefe4;
+    --hv-action-primary-soft-rgb: 220 239 228;
+    --hv-action-primary-foreground: #ffffff;
+    --hv-color-focus: #137f6b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --hv-motion-fast: 1ms;
+      --hv-motion-base: 1ms;
+      --hv-motion-slow: 1ms;
+    }
+  }
+}
+
+/* Compass web shell. Product sites set color and logo assets; metrics and behavior inherit. */
+.hv-site-header {
+  --hv-header-height: 5rem;
+  --hv-header-overlay: var(--hv-color-pine);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--hv-header-height);
+  isolation: isolate;
+  font-family: var(--hv-font-sans);
+}
+
+.hv-site-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hv-header-overlay);
+  opacity: var(--fabric-header-scrolled-opacity, .88);
+  content: "";
+  pointer-events: none;
+}
+
+.hv-site-header__inner {
+  display: flex;
+  width: min(100% - 2rem, 90rem);
+  height: 100%;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hv-site-header__nav {
+  align-items: center;
+  margin-left: auto;
+  font-family: var(--hv-font-sans);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.hv-site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-abel, Abel), var(--hv-font-sans);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (min-width: 1024px) {
+  .hv-site-header { --hv-header-height: 6rem; }
+}
+
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 80px) {
+  .hv-site-header::before {
+    animation: hv-header-fade auto linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(var(--hv-header-height) * var(--fabric-fade-header-heights, 1));
+  }
+}
+
+@keyframes hv-header-fade {
+  from { opacity: 0; }
+  to { opacity: var(--fabric-header-scrolled-opacity, .88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-site-header::before { animation-timing-function: step-end; }
+}
+
+/* Shared marketing alignment and action geometry. Product sites supply paint and content. */
+.hv-marketing-hero {
+  width: min(100% - 2rem, 90rem);
+  min-height: max(28rem, calc(100svh - 21rem));
+  margin-inline: auto;
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding-block: clamp(3rem, 7vh, 6rem);
+}
+.hv-marketing-hero__copy { max-width: 66rem; }
+.hv-marketing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2rem; }
+.hv-marketing-button {
+  display: inline-flex;
+  min-height: 3.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border: 1px solid transparent;
+  border-radius: var(--hv-radius-pill);
+  padding: .75rem 1.35rem;
+  font-family: var(--hv-font-sans);
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.hv-marketing-button:hover { transform: translateY(-2px); }
+.hv-marketing-button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

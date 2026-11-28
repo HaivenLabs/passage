@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://haiven.dev/schemas/compass-policy.schema.json",
+  "title": "Haiven Compass Policy",
+  "type": "object",
+  "required": ["format", "schemaVersion", "version", "id", "title", "canonicalPath", "governance", "introduction", "sections", "supportingStandards", "agentInstructions", "runtime", "automation", "hexFabric", "composeServices", "webExperience", "marketingDesign", "publicRoutes"],
+  "properties": {
+    "format": { "const": "haiven-compass-policy" },
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "canonicalPath": { "type": "string", "minLength": 1 },
+    "governance": { "type": "object" },
+    "introduction": { "type": "string", "minLength": 1 },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "title", "markdown"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "number": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "markdown": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "supportingStandards": { "type": "array" },
+    "agentInstructions": { "type": "string", "minLength": 1 },
+    "runtime": { "type": "object" },
+    "automation": { "type": "object" },
+    "marketingDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "cssPackage", "headerClass", "heroClass", "heroCopyClass", "actionsClass", "buttonClass", "headerNavigationAlignment", "heroCopyAlignment", "buttonRadiusToken", "paletteSource", "paletteCategories", "complementHueOffsetDegrees", "complementHueToleranceDegrees", "productCategories"],
+      "properties": {
+        "version": { "const": 1 },
+        "cssPackage": { "const": "@haiven/design-tokens/css" },
+        "headerClass": { "const": "hv-site-header" },
+        "heroClass": { "const": "hv-marketing-hero" },
+        "heroCopyClass": { "const": "hv-marketing-hero__copy" },
+        "actionsClass": { "const": "hv-marketing-actions" },
+        "buttonClass": { "const": "hv-marketing-button" },
+        "headerNavigationAlignment": { "const": "right" },
+        "heroCopyAlignment": { "const": "left" },
+        "buttonRadiusToken": { "const": "--hv-radius-pill" },
+        "paletteSource": { "const": "packages/design-tokens/src/tokens.json" },
+        "paletteCategories": { "const": ["business", "developer", "consumer"] },
+        "complementHueOffsetDegrees": { "const": 180 },
+        "complementHueToleranceDegrees": { "const": 15 },
+        "productCategories": { "type": "object" }
+      }
+    },
+    "publicRoutes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "marketing", "register", "login", "product", "admin", "authentication", "identityProvider", "signedOutBehavior", "adminAuthorization", "productOriginMarketing", "publicWorkflowExceptions", "legacyPaths"],
+      "properties": {
+        "version": { "const": 1 },
+        "marketing": { "const": "/" },
+        "register": { "const": "/register" },
+        "login": { "const": "/login" },
+        "product": { "const": "/product" },
+        "admin": { "const": "/admin" },
+        "authentication": { "const": "required-for-product-and-admin" },
+        "identityProvider": { "const": "passage-with-consumer-branding" },
+        "signedOutBehavior": { "const": "login-with-safe-return" },
+        "adminAuthorization": { "const": "product-role-required" },
+        "productOriginMarketing": { "const": "root" },
+        "publicWorkflowExceptions": { "const": "explicitly-defined" },
+        "legacyPaths": { "const": "preserve-with-safe-redirects" }
+      }
+    },
+    "webExperience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "marketingFramework", "marketingOutput", "marketingPackage", "marketingDirectory", "marketingMount", "productWeb", "nativeMobile", "localDelivery", "webService", "theme"],
+      "properties": {
+        "version": { "const": 1 },
+        "marketingFramework": { "const": "nextjs-app-router" },
+        "marketingOutput": { "const": "static-export" },
+        "marketingPackage": { "const": "@haiven/{slug}-marketing" },
+        "marketingDirectory": { "const": "apps/marketing" },
+        "marketingMount": { "const": "/products/{slug}" },
+        "productWeb": { "const": "react-typescript" },
+        "nativeMobile": { "const": "expo-react-native" },
+        "localDelivery": { "const": "docker-compose" },
+        "webService": { "const": "web" },
+        "theme": { "const": "product-design-tokens" }
+      }
+    },
+    "composeServices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "projectName", "standardRoles", "additionalRoles", "worker", "migration"],
+      "properties": {
+        "version": { "const": 1 },
+        "projectName": { "const": "product-slug" },
+        "standardRoles": { "const": ["web", "api", "db", "worker"] },
+        "additionalRoles": { "const": ["migrate"] },
+        "worker": { "const": "required-for-continuous-background-work" },
+        "migration": { "const": "one-shot-before-dependent-services" }
+      }
+    },
+    "hexFabric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "scope", "asset", "paintRoles", "lightGroundThreshold", "defaultPageType", "intensity", "header"],
+      "properties": {
+        "version": { "const": 1 },
+        "scope": { "const": "first-party-web-shells" },
+        "asset": { "const": ".haiven/assets/hex-fabric-field.svg" },
+        "paintRoles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ground", "face", "seam"],
+          "properties": {
+            "ground": { "const": "product.fabricGround-or-product.accentStrong" },
+            "face": { "const": "product.tint" },
+            "seam": { "const": "product.tint" }
+          }
+        },
+        "lightGroundThreshold": { "const": 0.1 },
+        "defaultPageType": { "const": "product" },
+        "intensity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["landing", "publicInterior", "product"],
+          "properties": {
+            "landing": { "const": 1 },
+            "publicInterior": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "product": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+          }
+        },
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cssPackage", "cssClass", "inheritance", "mobileHeightRem", "desktopHeightRem", "desktopBreakpointPx", "maxWidthRem", "brandFontSizeRem", "navFontSizeRem", "navFontWeight", "mobileNavigation", "fadeHeaderHeights", "scrolledOpacity", "curve", "reducedMotion", "unsupported"],
+          "properties": {
+            "cssPackage": { "const": "@haiven/design-tokens/css" },
+            "cssClass": { "const": "hv-site-header" },
+            "inheritance": { "const": "shared-defaults-product-site-overrides-only" },
+            "mobileHeightRem": { "const": 5 },
+            "desktopHeightRem": { "const": 6 },
+            "desktopBreakpointPx": { "const": 1024 },
+            "maxWidthRem": { "const": 90 },
+            "brandFontSizeRem": { "const": 1.875 },
+            "navFontSizeRem": { "const": 0.9 },
+            "navFontWeight": { "const": 600 },
+            "mobileNavigation": { "const": "details-panel" },
+            "fadeHeaderHeights": { "type": "number", "exclusiveMinimum": 0 },
+            "scrolledOpacity": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "curve": { "const": "linear" },
+            "reducedMotion": { "const": "step-at-end" },
+            "unsupported": { "const": "solid" }
+          }
+        }
+      }
+    }
+  }
+}

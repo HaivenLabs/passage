@@ -1,0 +1,16 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, email_verified_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE password_credentials (user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, password_hash text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE one_time_tokens (token_hash bytea PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, purpose text NOT NULL CHECK (purpose IN ('verify_email','password_reset')), expires_at timestamptz NOT NULL, used_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE organizations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE organization_memberships (organization_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, role text NOT NULL CHECK (role IN ('owner','admin','manager','member','viewer')), created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (organization_id,user_id));
+CREATE TABLE sessions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), token_hash bytea NOT NULL UNIQUE, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, active_organization_id uuid REFERENCES organizations(id), csrf_hash bytea NOT NULL, expires_at timestamptz NOT NULL, revoked_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX sessions_user_active_idx ON sessions(user_id,expires_at) WHERE revoked_at IS NULL;
+CREATE TABLE products (key text PRIMARY KEY, name text NOT NULL);
+INSERT INTO products(key,name) VALUES ('passage','Passage'),('qurl','qurl'),('heard','Heard');
+CREATE TABLE product_access_grants (organization_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE, product_key text NOT NULL REFERENCES products(key), granted_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(organization_id,product_key));
+CREATE TABLE audit_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), actor_user_id uuid REFERENCES users(id), organization_id uuid REFERENCES organizations(id), action text NOT NULL, target_type text NOT NULL, target_id text, request_id text, metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX audit_org_time_idx ON audit_events(organization_id,created_at DESC);
+CREATE TABLE outbox_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), event_type text NOT NULL, version integer NOT NULL DEFAULT 1, organization_id uuid, payload jsonb NOT NULL, attempts integer NOT NULL DEFAULT 0, available_at timestamptz NOT NULL DEFAULT now(), published_at timestamptz, last_error text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX outbox_pending_idx ON outbox_events(available_at) WHERE published_at IS NULL;
+CREATE TABLE idempotency_keys (principal text NOT NULL, operation text NOT NULL, key text NOT NULL, request_hash bytea NOT NULL, response_status integer NOT NULL, response_body jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(principal,operation,key));

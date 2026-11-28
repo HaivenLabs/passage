@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 348" fill="none">
+  <title>Passage mark 2, keyhole bow</title>
+  <g fill="none" stroke="#17372F" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="2.6">
+<polygon points="108,30 166,30 233.55,69 108,69" fill="#64A48E"/>
+<path fill-rule="evenodd" fill="#027A64" d="M233.55,69L233.55,147L166,186L108,186L108,69ZM176,80L200.25,94L200.25,122L190,127.92L190,156L162,156L162,127.92L151.75,122L151.75,94Z"/>
+<polygon points="40,30 108,30 108,316 40,316" fill="#17372F"/>
+<polygon points="108,214 178,214 186,222 186,238 178,246 108,246" fill="#64A48E"/>
+<polygon points="108,256 146,256 154,264 154,280 146,288 108,288" fill="#027A64"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://passage.haivenlabs.com/contracts/events/external-identity-linked.v1.schema.json",
+  "type": "object",
+  "required": ["event_id", "type", "version", "occurred_at", "data"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "type": { "const": "external_identity.linked" },
+    "version": { "const": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "data": {
+      "type": "object",
+      "required": ["user_id", "provider"],
+      "properties": {
+        "user_id": { "type": "string", "format": "uuid" },
+        "provider": { "enum": ["google", "apple", "github", "linkedin", "microsoft"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

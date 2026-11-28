@@ -1,14 +1,30 @@
 {
   "product": "passage",
   "haivenVersion": 1,
-  "constitutionVersion": 1,
   "docsSource": "HAIVEN_SOURCE_DIR override",
   "enabledAgents": {
     "codex": true
   },
   "options": {
-    "hooks": {},
-    "skills": {},
+    "hooks": {
+      "policy": true
+    },
+    "skills": {
+      "policy": true
+    },
     "plugins": {}
-  }
+  },
+  "clientArchitecture": {
+    "mode": "multi-surface",
+    "webStack": "react",
+    "mobileStack": "expo-react-native",
+    "mobileStrategy": "progressive-native",
+    "surfaces": {
+      "web": "planned",
+      "ios": "planned",
+      "android": "planned"
+    },
+    "exception": null
+  },
+  "policyVersion": "1.7.0"
 }

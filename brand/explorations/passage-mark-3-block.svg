@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 348" fill="none">
+  <title>Passage mark 3, block bow</title>
+  <g fill="none" stroke="#17372F" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="2.6">
+<polygon points="108,36 176,36 216,76 108,76" fill="#64A48E"/>
+<path fill-rule="evenodd" fill="#027A64" d="M216,76L216,144L176,184L108,184L108,76ZM136,96L172,96L188,112L188,132L172,148L136,148Z"/>
+<polygon points="40,36 108,36 108,316 40,316" fill="#17372F"/>
+<polygon points="108,208 148,208 156,216 156,232 148,240 108,240" fill="#64A48E"/>
+<polygon points="108,252 198,252 198,270 166,270 166,288 108,288" fill="#027A64"/>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+name: passage
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: passage
+      POSTGRES_USER: passage
+      POSTGRES_PASSWORD: passage
+    ports:
+      - "${PASSAGE_BIND_ADDRESS:-127.0.0.1}:${PASSAGE_DB_PORT:-5433}:5432"
+    volumes:
+      - passage-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U passage -d passage"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api-runtime
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PASSAGE_ENV: ${PASSAGE_ENV:-development}
+      DATABASE_URL: postgres://passage:passage@db:5432/passage?sslmode=disable
+      HTTP_ADDR: 0.0.0.0:8080
+      PASSAGE_ISSUER: ${PASSAGE_ISSUER:-http://localhost:8081}
+      PASSAGE_HOSTED_URL: ${PASSAGE_HOSTED_URL:-http://localhost:3020}
+      PASSAGE_HEARD_CALLBACK_URIS: ${PASSAGE_HEARD_CALLBACK_URIS:-http://localhost:3010/api/v1/auth/callback}
+      PASSAGE_QURL_CALLBACK_URIS: ${PASSAGE_QURL_CALLBACK_URIS:-http://localhost:3000/api/v1/auth/passage/callback}
+      PASSAGE_EMAIL_PROVIDER: ${PASSAGE_EMAIL_PROVIDER:-fake}
+      PASSAGE_ENABLE_DEV_EMAIL_API: ${PASSAGE_ENABLE_DEV_EMAIL_API:-true}
+      PASSAGE_RATE_LIMIT_BACKEND: ${PASSAGE_RATE_LIMIT_BACKEND:-memory}
+      PASSAGE_IDEMPOTENCY_SECRET: ${PASSAGE_IDEMPOTENCY_SECRET:-development-only-idempotency-secret}
+      PASSAGE_PROVIDER_CONFIGURATION_TOKEN: ${PASSAGE_PROVIDER_CONFIGURATION_TOKEN:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    ports:
+      - "${PASSAGE_BIND_ADDRESS:-127.0.0.1}:${PASSAGE_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrate-runtime
+    environment:
+      DATABASE_URL: postgres://passage:passage@db:5432/passage?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: hosted-runtime
+      args:
+        NEXT_PUBLIC_PASSAGE_API_URL: ""
+        NEXT_PUBLIC_HEARD_URL: ${NEXT_PUBLIC_HEARD_URL:-http://localhost:3010}
+        NEXT_PUBLIC_QURL_URL: ${NEXT_PUBLIC_QURL_URL:-https://localhost:3000/product}
+        PASSAGE_API_INTERNAL_URL: http://api:8080
+    environment:
+      PASSAGE_API_INTERNAL_URL: http://api:8080
+      PORT: 3020
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PASSAGE_BIND_ADDRESS:-127.0.0.1}:${PASSAGE_HOSTED_PORT:-3020}:3020"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3020/"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  passage-postgres:
+    name: passage-local_passage-postgres
+    external: true

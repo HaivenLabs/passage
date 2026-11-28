@@ -1,0 +1,38 @@
+{
+  "name": "@haiven/passage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.23.2 <23"
+  },
+  "scripts": {
+    "build:client": "pnpm --filter @haiven/passage-client build",
+    "test:client": "pnpm --filter @haiven/passage-client test",
+    "test:go": "go -C packages/passage-go test ./...",
+    "test:backend": "go -C backend test -p 1 ./...",
+    "vet:backend": "go -C backend vet ./...",
+    "install:hosted": "pnpm install --filter @haiven/passage-hosted --frozen-lockfile",
+    "test:hosted": "pnpm --filter @haiven/passage-hosted test",
+    "typecheck:hosted": "pnpm --filter @haiven/passage-hosted typecheck",
+    "build:hosted": "pnpm --filter @haiven/passage-hosted build",
+    "validate:contracts": "node scripts/validate-contracts.mjs",
+    "check:tokens": "node scripts/check-design-tokens.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:contracts": "node --test scripts/contracts.test.mjs scripts/toolchain.test.mjs",
+    "test": "pnpm test:contracts && pnpm test:backend && pnpm test:client && pnpm test:go && pnpm test:hosted",
+    "check": "pnpm check:tokens && pnpm validate:contracts && pnpm test:contracts && pnpm lint && pnpm format:check && pnpm vet:backend && pnpm build:client && pnpm install:hosted && pnpm typecheck:hosted && pnpm build:hosted && pnpm test",
+    "haiven:check": "node .haiven/bin/haiven.js check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "5.8.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

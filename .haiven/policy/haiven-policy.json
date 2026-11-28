@@ -1,0 +1,427 @@
+{
+  "format": "haiven-compass-policy",
+  "schemaVersion": 1,
+  "version": "1.7.0",
+  "id": "haiven-governance",
+  "title": "Haiven Policy",
+  "canonicalPath": "packages/compass/policy/haiven-policy.json",
+  "publicRoutes": {
+    "version": 1,
+    "marketing": "/",
+    "register": "/register",
+    "login": "/login",
+    "product": "/product",
+    "admin": "/admin",
+    "authentication": "required-for-product-and-admin",
+      "identityProvider": "passage-with-consumer-branding",
+      "signedOutBehavior": "login-with-safe-return",
+      "adminAuthorization": "product-role-required",
+      "productOriginMarketing": "root",
+    "publicWorkflowExceptions": "explicitly-defined",
+    "legacyPaths": "preserve-with-safe-redirects"
+  },
+  "webExperience": {
+    "version": 1,
+    "marketingFramework": "nextjs-app-router",
+    "marketingOutput": "static-export",
+    "marketingPackage": "@haiven/{slug}-marketing",
+    "marketingDirectory": "apps/marketing",
+    "marketingMount": "/products/{slug}",
+    "productWeb": "react-typescript",
+    "nativeMobile": "expo-react-native",
+    "localDelivery": "docker-compose",
+    "webService": "web",
+    "theme": "product-design-tokens"
+  },
+  "marketingDesign": {
+    "version": 1,
+    "cssPackage": "@haiven/design-tokens/css",
+    "headerClass": "hv-site-header",
+    "heroClass": "hv-marketing-hero",
+    "heroCopyClass": "hv-marketing-hero__copy",
+    "actionsClass": "hv-marketing-actions",
+    "buttonClass": "hv-marketing-button",
+    "headerNavigationAlignment": "right",
+    "heroCopyAlignment": "left",
+    "buttonRadiusToken": "--hv-radius-pill",
+    "paletteSource": "packages/design-tokens/src/tokens.json",
+    "paletteCategories": ["business", "developer", "consumer"],
+    "complementHueOffsetDegrees": 180,
+    "complementHueToleranceDegrees": 15,
+    "productCategories": { "heard": "business", "passage": "developer", "qurl": "consumer" }
+  },
+  "composeServices": {
+    "version": 1,
+    "projectName": "product-slug",
+    "standardRoles": ["web", "api", "db", "worker"],
+    "additionalRoles": ["migrate"],
+    "worker": "required-for-continuous-background-work",
+    "migration": "one-shot-before-dependent-services"
+  },
+  "hexFabric": {
+    "version": 1,
+    "scope": "first-party-web-shells",
+      "asset": ".haiven/assets/hex-fabric-field.svg",
+      "paintRoles": {
+      "ground": "product.fabricGround-or-product.accentStrong",
+        "face": "product.tint",
+        "seam": "product.tint"
+      },
+    "lightGroundThreshold": 0.1,
+    "defaultPageType": "product",
+    "intensity": {
+      "landing": 1,
+      "publicInterior": 0.55,
+      "product": 0.2
+    },
+    "header": {
+      "cssPackage": "@haiven/design-tokens/css",
+      "cssClass": "hv-site-header",
+      "inheritance": "shared-defaults-product-site-overrides-only",
+      "mobileHeightRem": 5,
+      "desktopHeightRem": 6,
+      "desktopBreakpointPx": 1024,
+      "maxWidthRem": 90,
+      "brandFontSizeRem": 1.875,
+      "navFontSizeRem": 0.9,
+      "navFontWeight": 600,
+      "mobileNavigation": "details-panel",
+      "fadeHeaderHeights": 1,
+      "scrolledOpacity": 0.88,
+      "curve": "linear",
+      "reducedMotion": "step-at-end",
+      "unsupported": "solid"
+    }
+  },
+  "governance": {
+    "sourceOfTruth": "Haiven Compass structured policy",
+    "productExtensionRule": "Product repositories may add stricter product-specific rules, but they may not weaken these rules.",
+    "generatedArtifacts": "Human-readable policy documents, standards, agent instructions, adapters, runtime packs, and machine-verifiable checks are derived from this policy.",
+    "changeRule": "Change this structured policy and regenerate derived artifacts; do not hand-edit generated policy artifacts."
+  },
+  "introduction": "This document defines the shared product, engineering, architecture, quality, security, design, and AI-agent contribution rules for every Haiven product.\n\nThese are not preferences.\n\nThey are the baseline operating rules for the Haiven ecosystem.\n\nProduct repositories may add stricter product-specific rules, but they may not weaken these rules.\n\nHeard, qurl, Passage, and every future Haiven product must be built as part of one coherent ecosystem, not as random one-off apps.",
+  "sections": [
+    {
+      "id": "ecosystem-first-product-development",
+      "number": 1,
+      "title": "Ecosystem-first product development",
+      "markdown": "Every Haiven product must be designed as part of the broader Haiven ecosystem.\n\nProducts should have clear boundaries, but they must not duplicate shared platform capabilities.\n\nRequired behavior:\n\n- Shared identity belongs to Passage.\n- Shared QR generation belongs to qurl.\n- Shared contracts should be reused where practical.\n- Shared design language should be reused where practical.\n- Product-specific code should stay product-specific.\n- Shared services should expose clean APIs and SDKs.\n- Products should integrate through contracts, not private implementation details.\n\nDefinition of done:\n\n- Product ownership is clear.\n- Shared capabilities are not reimplemented inside product repos.\n- Integration contracts are documented.\n- Product-specific exceptions are documented."
+    },
+    {
+      "id": "shared-platform-capabilities-must-be-centralized",
+      "number": 2,
+      "title": "Shared platform capabilities must be centralized",
+      "markdown": "Haiven products must not repeatedly implement common platform capabilities.\n\nIf a capability is needed by more than one product, or is likely to become a reusable ecosystem primitive, it must be evaluated as a shared Haiven service before being implemented product-locally.\n\nShared platform candidates include:\n\n- registration\n- authentication\n- identity\n- account management\n- tenant or workspace membership\n- roles and permissions\n- billing\n- subscriptions\n- notifications\n- email/SMS provider abstraction\n- QR generation\n- audit logging\n- telemetry\n- design tokens\n- admin shell primitives\n- file/export services\n- webhooks\n- API client generation\n\nProduct repos may create temporary local implementations only when:\n\n- the shared service does not exist yet\n- the implementation is explicitly marked as temporary\n- the implementation is wrapped behind a provider/client interface\n- the contract matches the future shared service\n- migration to the shared service is documented\n\nNo product may create a permanent local replacement for an existing Haiven shared service without a documented architecture exception.\n\nDefinition of done:\n\n- Shared-service evaluation is documented for reusable capabilities.\n- Temporary local implementations are behind interfaces.\n- Migration path to the shared service is documented.\n- Existing shared services are consumed instead of duplicated."
+    },
+    {
+      "id": "api-first",
+      "number": 3,
+      "title": "API-first",
+      "markdown": "Every major capability must be accessible through stable APIs before it is tightly coupled to a UI.\n\nThe product UI, admin surfaces, mobile apps, integrations, automations, CLI tools, and future AI agents should operate on the same APIs.\n\nRequirements:\n\n- Public APIs use OpenAPI specifications unless a documented exception exists.\n- OpenAPI contracts are the source of truth.\n- Code generation is required where practical.\n- Generated types, validation, clients, and server stubs should be derived from contracts.\n- AI agents must modify contracts before implementation code when changing APIs.\n- Internal service APIs use explicit contracts.\n- APIs must support versioning.\n- APIs must support pagination where listing is supported.\n- APIs must support idempotency where duplicate creation or retries are plausible.\n- APIs must return structured machine-readable errors.\n- APIs must enforce tenant isolation and permissions.\n- APIs must never expose unsafe internal implementation details.\n\nDefinition of done:\n\n- OpenAPI spec updated.\n- Generated code refreshed where practical.\n- Contract compatibility validated.\n- Contract tests included.\n- API examples documented.\n- Authentication and authorization enforced.\n- Failure modes documented."
+    },
+    {
+      "id": "contract-first",
+      "number": 4,
+      "title": "Contract-first",
+      "markdown": "Canonical schemas and contracts must exist before implementation begins.\n\nSchemas are the backbone of:\n\n- APIs\n- events\n- persistence\n- provider integrations\n- exports\n- webhooks\n- AI workflows\n- analytics\n- open-source extensions\n\nRequirements:\n\n- All major entities use explicit versioned schemas.\n- Schemas follow JSON Schema standards unless a documented exception exists.\n- Breaking changes require schema version changes.\n- Shared contracts must live in a dedicated contracts package or clearly named contract location.\n- Arbitrary metadata must be intentionally scoped.\n- Event payloads must be documented.\n- Provider payload mappings must be documented.\n\nDefinition of done:\n\n- Schema added or updated.\n- Schema version documented.\n- Validation tests included.\n- Migration strategy documented where needed."
+    },
+    {
+      "id": "modular-monolith-first",
+      "number": 5,
+      "title": "Modular monolith first",
+      "markdown": "Haiven products should start as modular monoliths unless there is a clear operational reason not to.\n\nThe codebase must still use clear domain boundaries, contracts, events, providers, and package separation, but the first production system should be simple to run, debug, and self-host.\n\nPreferred initial deployment shape:\n\n- API server\n- background worker\n- web/admin app\n- database\n- optional local provider simulators\n\nRationale:\n\n- Open-source contributors need a simple local development experience.\n- Early deployments should be easy to run, debug, and self-host.\n- Domain boundaries can be preserved without network boundaries.\n- Services can be extracted later only when operational pressure justifies it.\n\nRequirements:\n\n- Domain packages must avoid circular dependencies.\n- Cross-domain behavior should use interfaces, events, or application-layer orchestration.\n- Database boundaries should be explicit even inside the monolith.\n- Internal package contracts should be documented.\n- No feature should require Kubernetes, service mesh, distributed tracing infrastructure, or paid cloud services to run locally.\n\nDefinition of done:\n\n- Local development runs with a small number of processes.\n- Module boundaries are documented.\n- Future service extraction points are clear but not prematurely implemented."
+    },
+    {
+      "id": "test-first-development",
+      "number": 6,
+      "title": "Test-first development",
+      "markdown": "Tests are a first-class deliverable.\n\nAI agents and human contributors must not treat tests as optional cleanup work.\n\nRequirements:\n\n- Unit tests required for domain logic.\n- Integration tests required for APIs.\n- Contract tests required for providers and generated clients.\n- Permission tests required for protected workflows.\n- Multi-tenant isolation tests required for tenant-scoped products.\n- Event emission tests required for event-driven behavior.\n- Failure-mode tests required for critical workflows.\n- Regression tests required for bug fixes.\n- Critical user flows should be covered end-to-end.\n\nDefinition of done:\n\n- Required tests pass.\n- CI validates tests automatically.\n- New functionality cannot merge without relevant tests.\n- Important failure cases are tested, not merely happy paths."
+    },
+    {
+      "id": "behavior-driven-workflow-validation",
+      "number": 7,
+      "title": "Behavior-driven workflow validation",
+      "markdown": "BDD-style scenarios should primarily drive integration and end-to-end workflow validation.\n\nUnit tests should continue handling deterministic domain logic, validation, transformation, utility behavior, and isolated business rules.\n\nBDD should focus on:\n\n- multi-step workflows\n- permission-sensitive operations\n- event-driven orchestration\n- guest or customer interaction flows\n- account and registration flows\n- provider integration behavior\n- automation behavior\n\nPreferred structure:\n\n```gherkin\nGiven a known system state\nWhen the user or system performs an action\nThen the expected business outcome occurs\nAnd the expected events, audit entries, and permissions are enforced\n```\n\nRequirements:\n\n- High-value workflows include behavioral scenarios.\n- Acceptance criteria must be testable.\n- Behavioral tests should cover business-critical flows.\n- Avoid heavyweight BDD for simple deterministic utility logic."
+    },
+    {
+      "id": "event-driven-architecture",
+      "number": 8,
+      "title": "Event-driven architecture",
+      "markdown": "Haiven products should communicate internally through explicit events instead of hidden coupling where the workflow benefits from asynchronous orchestration, auditability, retries, or downstream integrations.\n\nRequirements:\n\n- Events must be versioned.\n- Events must be idempotent or safely de-duplicated.\n- Events must support retries.\n- Event contracts must be documented.\n- Failed event delivery must be observable.\n- Event consumers must be resilient to duplicate delivery.\n- Event payloads must avoid unnecessary sensitive data.\n\nPreferred infrastructure:\n\n- Internal domain event dispatch plus transactional outbox initially.\n- NATS adapter when async scale or deployment topology justifies it.\n- Kafka-compatible future path only if enterprise scale requires it.\n\nDefinition of done:\n\n- Event contract documented.\n- Event emitted in the correct transaction or workflow boundary.\n- Event tests included.\n- Retry behavior validated.\n- Failure behavior observable."
+    },
+    {
+      "id": "transactional-outbox-and-consistency",
+      "number": 9,
+      "title": "Transactional outbox and consistency",
+      "markdown": "Haiven products must guarantee consistency between durable database state changes and emitted domain events when events are used to drive downstream behavior.\n\nPreferred pattern:\n\n- Transactional outbox.\n\nRequirements:\n\n- Domain events are persisted in the same transaction as the originating state change.\n- Background workers publish queued outbox events.\n- Event publication must support retries.\n- Event publication failures must be observable.\n- Event consumers must support idempotency.\n- Outbox replay tooling must exist for production systems.\n- Outbox records must include enough metadata for debugging and safe replay.\n\nDefinition of done:\n\n- State change and outbox insert occur atomically.\n- Event publication is observable.\n- Replay and retry behavior are tested."
+    },
+    {
+      "id": "multi-tenant-by-default-where-applicable",
+      "number": 10,
+      "title": "Multi-tenant by default where applicable",
+      "markdown": "Every product that supports organizations, businesses, teams, customers, workspaces, brands, or accounts must be tenant-aware from the beginning.\n\nTenant isolation cannot be retrofitted later without risk.\n\nRequirements:\n\n- Tenant-scoped records include tenant identifiers.\n- Authorization checks enforce tenant boundaries.\n- Cross-tenant access is prohibited by default.\n- Queries must be tenant-scoped.\n- Exports must be tenant-scoped.\n- Audit logs must preserve tenant context.\n- Background workers and async jobs must preserve tenant context.\n- Cross-tenant queries require explicit privileged service behavior.\n\nPreferred strategy:\n\n- PostgreSQL Row-Level Security for tenant-scoped production tables where practical.\n- Application-level tenant context enforcement.\n- Repository/query-layer tenant injection.\n- Service-level authorization checks.\n\nDefinition of done:\n\n- Tenant isolation tests included.\n- Permission tests included.\n- Unsafe queries blocked by linting, review, or repository patterns.\n- RLS coverage documented where used."
+    },
+    {
+      "id": "canonical-identity-and-identifiers",
+      "number": 11,
+      "title": "Canonical identity and identifiers",
+      "markdown": "Core platform identifiers must use UUIDs unless there is a deliberate, documented exception.\n\nRequirements:\n\n- Tenant IDs must be UUIDs.\n- Internal entity IDs should be UUIDs.\n- External provider IDs must be stored separately from internal IDs.\n- External IDs must never be treated as globally unique without source-system and tenant/location/context.\n- Database primary keys should use UUIDs for tenant-scoped domain entities.\n- Public URLs should use opaque tokens or slugs instead of exposing raw UUIDs when appropriate.\n\nDefinition of done:\n\n- Internal ID fields use UUIDs unless documented otherwise.\n- External ID mappings are stored separately.\n- ID semantics are documented in schemas."
+    },
+    {
+      "id": "passage-owns-shared-identity",
+      "number": 12,
+      "title": "Passage owns shared identity",
+      "markdown": "Passage is the shared Haiven registration, authentication, identity, account, session, tenant, role, and permission platform.\n\nHaiven products must not each invent their own auth stack.\n\nPassage owns:\n\n- registration\n- login\n- account creation\n- sessions\n- identity profiles\n- anonymous-to-account handoff\n- tenant or workspace membership\n- roles\n- permissions\n- auth provider integrations\n- OAuth/OIDC/passkey/passwordless strategy as applicable\n- developer integration SDKs for Haiven products\n\nProduct repos own:\n\n- product-specific authorization decisions\n- product-specific permission checks\n- the complete branded registration, login, recovery, and account-management experience presented to their customers\n- product-specific user experience after identity is resolved\n- product-specific account onboarding where Passage delegates context\n\nRequirements:\n\n- Production admin surfaces require authentication.\n- Passage is invisible infrastructure to consumer-product users. Consumer-facing copy, controls, errors, URLs, and screens must use the consumer product's brand and provider-neutral language unless a legal or compliance requirement explicitly requires disclosure.\n- Consumer applications must call provider-neutral identity interfaces and routes; Passage-specific names belong only in adapter implementations, internal contracts, configuration, and operator documentation.\n- Third-party identity providers should be pluggable through provider abstractions.\n- Role and tenant scoping must be enforced after authentication.\n- Local development may use a clearly labeled auth bypass only in non-production environments.\n- Product repos must integrate with Passage through documented contracts.\n\nDefinition of done:\n\n- Product auth paths use Passage or a temporary documented adapter.\n- Registration, login, recovery, and account-management flows remain visually and verbally owned by the consumer product.\n- Automated tests prevent shared-service or provider names from leaking into consumer-facing auth surfaces.\n- Role and tenant checks are enforced for authenticated requests.\n- Local auth bypass cannot run in production mode.\n- Product-specific permissions are tested."
+    },
+    {
+      "id": "qurl-owns-shared-qr-generation",
+      "number": 13,
+      "title": "qurl owns shared QR generation",
+      "markdown": "qurl is the shared QR generation product in the Haiven ecosystem.\n\nHaiven products must not implement their own QR rendering engines unless a temporary local fake is required for tests or offline development.\n\nqurl owns:\n\n- QR code rendering\n- QR export formats\n- QR styling\n- QR asset generation\n- QR payload encoding rules\n- QR design studio\n- QR templates\n- hosted dynamic QR behavior when explicitly selected\n- scan analytics when explicitly selected\n\nProduct repos own:\n\n- product context\n- destination URL creation\n- opaque token generation\n- permissions\n- product-specific analytics\n- product workflow tied to the destination URL\n\nIntegration rule:\n\n- The product generates the destination URL.\n- The product sends that destination URL to qurl.\n- qurl returns QR assets or downloadable QR representations.\n- The product stores the qurl asset reference if needed.\n- The product should not send unnecessary tenant, customer, guest, order, or operational metadata to qurl.\n\nDirect QR rule:\n\nIf a user creates a direct QR code for `https://example.com`, the QR code points to `https://example.com`.\n\nNo surprise short links.\n\nNo forced redirect domains.\n\nNo tracking unless the user explicitly chooses it.\n\nDefinition of done:\n\n- Product has a qurl provider/client interface.\n- Local development has a fake qurl provider if qurl is unavailable.\n- Production configuration can point to a real qurl API.\n- QR generation tests verify minimal data sharing.\n- Product does not add a separate QR rendering library except for local fakes or tests."
+    },
+    {
+      "id": "provider-abstraction",
+      "number": 14,
+      "title": "Provider abstraction",
+      "markdown": "Third-party providers must be replaceable.\n\nRequirements:\n\n- Identity providers use interfaces.\n- SMS providers use interfaces.\n- Email providers use interfaces.\n- AI providers use interfaces.\n- Storage providers use interfaces.\n- Translation providers use interfaces.\n- Payment providers use interfaces where applicable.\n- POS integrations use adapters where applicable.\n- Fake local providers exist for development and tests.\n- Provider-specific behavior must not leak into core domain logic.\n\nDefinition of done:\n\n- Provider interface documented.\n- Fake provider included where practical.\n- Contract tests included.\n- Provider failure behavior documented."
+    },
+    {
+      "id": "schema-migration-strategy",
+      "number": 15,
+      "title": "Schema migration strategy",
+      "markdown": "Schema evolution must be explicit, versioned, testable, and safe for self-hosted deployments.\n\nPreferred tooling:\n\n- Atlas or golang-migrate for Go-backed services.\n- Equivalent versioned migration tooling for other stacks.\n\nRequirements:\n\n- All schema changes use versioned migrations.\n- Forward and rollback behavior must be documented.\n- Migrations must be deterministic.\n- Destructive migrations require explicit approval.\n- Seed data migrations must be isolated from structural migrations.\n- CI must validate schema migrations against clean databases.\n- Schema drift detection should be automated where possible.\n\nDefinition of done:\n\n- Migration added.\n- Migration validated in CI.\n- Rollback behavior documented.\n- Destructive behavior explicitly called out."
+    },
+    {
+      "id": "scalability-and-performance",
+      "number": 16,
+      "title": "Scalability and performance",
+      "markdown": "Haiven products should be designed to scale without prematurely overcomplicating the first usable slice.\n\nRequirements:\n\n- Stateless application services where practical.\n- Horizontally scalable workers.\n- Async processing where appropriate.\n- Queue-backed provider delivery where appropriate.\n- Efficient indexing strategies.\n- Pagination for large result sets.\n- Rate limiting.\n- Idempotent APIs.\n- Background job retries.\n- Bulk operation safeguards.\n- Timeouts on network calls.\n- Backpressure handling for high-volume workflows.\n\nDefinition of done:\n\n- Performance considerations documented.\n- Expensive queries identified.\n- Backpressure handling defined.\n- Timeouts and retries configured.\n- Critical list APIs support pagination."
+    },
+    {
+      "id": "reliability-and-failure-recovery",
+      "number": 17,
+      "title": "Reliability and failure recovery",
+      "markdown": "The platform must fail gracefully.\n\nUsers should not lose important work because a provider, queue, browser, export, or integration is temporarily unavailable.\n\nRequirements:\n\n- Transactional outbox where appropriate.\n- Retry with exponential backoff.\n- Dead-letter handling.\n- Graceful provider degradation.\n- Circuit breakers for unstable providers.\n- Safe retry semantics.\n- Idempotent event handling.\n- Recovery jobs for failed deliveries.\n- Clear user-facing failure messages.\n- Observable internal failure state.\n\nDefinition of done:\n\n- Failure modes documented.\n- Retry behavior tested.\n- Recovery path validated.\n- Provider outages handled safely."
+    },
+    {
+      "id": "maintainability-and-readability",
+      "number": 18,
+      "title": "Maintainability and readability",
+      "markdown": "The codebase must remain understandable by humans and AI agents.\n\nRequirements:\n\n- Clear package boundaries.\n- Small focused functions.\n- Explicit naming.\n- Minimal framework magic.\n- Limited abstraction layers.\n- Comments explain why, not what.\n- Shared utilities must justify existence.\n- Technical debt shortcuts must be explicitly documented.\n- Functions and methods should be named so a bot with zero prior context can understand the intent.\n\nDefinition of done:\n\n- Module responsibilities documented.\n- Public interfaces documented.\n- Complex logic explained.\n- Dead code avoided.\n- Generated code does not obscure product intent."
+    },
+    {
+      "id": "observability-by-default",
+      "number": 19,
+      "title": "Observability by default",
+      "markdown": "Every critical workflow must be observable.\n\nRequirements:\n\n- Structured logs.\n- OpenTelemetry tracing.\n- Correlation IDs.\n- Metrics for critical workflows.\n- Health checks.\n- Readiness checks.\n- Provider delivery logs.\n- Audit logs where applicable.\n- Event processing metrics.\n- Queue health metrics where applicable.\n- SLA or workflow latency monitoring where applicable.\n\nDefinition of done:\n\n- Logs added.\n- Metrics added.\n- Traces emitted or hooks included.\n- Critical failures are searchable.\n- Dashboards updated where applicable."
+    },
+    {
+      "id": "security-and-privacy",
+      "number": 20,
+      "title": "Security and privacy",
+      "markdown": "Trust is a platform requirement.\n\nSecurity is continuous, not a release-phase checklist. Every Haiven repository,\ndependency, build, artifact, deployment, and shared service must remain secure by\ndefault throughout its lifecycle. When a security control cannot make a safe\ndecision, it must fail closed.\n\nRequirements:\n\n- RBAC enforcement.\n- Principle of least privilege.\n- Secure secret handling.\n- Signed webhooks where applicable.\n- PII masking.\n- Secure defaults.\n- Rate limiting.\n- Abuse protection.\n- Sensitive data exclusion from logs.\n- Audit logging for sensitive actions.\n- Privacy retention configurable where applicable.\n- Consent records stored where applicable.\n- One supported JavaScript package manager and one committed lockfile per repository.\n- Exact runtime and package-manager versions pinned in source and CI.\n- Container base images pinned to reviewed immutable digests, with automated refresh and rescanning.\n- Frozen, integrity-checked dependency installation in CI.\n- Dependency lifecycle scripts denied by default and enabled only through a reviewed allowlist.\n- Newly published dependency versions delayed long enough for ecosystem detection and removal of common malware campaigns.\n- Package provenance and publisher-trust downgrades rejected where the package manager supports it.\n- Transitive Git, direct-tarball, and other exotic dependency sources blocked by default.\n- Runtime and development dependency graphs scanned for known vulnerabilities and malware before code executes with credentials.\n- GitHub Actions pinned to immutable full commit SHAs.\n- CI tokens explicitly least-privileged and checkout credentials not persisted.\n- Untrusted pull-request code never executes with repository, package-registry, cloud, deployment, or self-hosted-runner credentials.\n- Dependency review, static analysis, secret scanning, push protection, SBOM generation, and artifact provenance enabled where supported.\n- Package publication uses short-lived OIDC trusted publishing and provenance; long-lived registry write tokens are prohibited when trusted publishing is available.\n- Phishing-resistant MFA, protected branches, required review, and environment approval enforced for privileged repositories and releases.\n- Security exceptions are narrowly scoped, owned, documented, time-bounded, and tested; they may never silently weaken the ecosystem baseline.\n\nDefinition of done:\n\n- Permission checks tested.\n- Sensitive fields protected.\n- Security-sensitive flows audited.\n- Secrets are not committed.\n- Logs do not expose sensitive data.\n- The complete install-time dependency graph passes the configured vulnerability and malware gates.\n- Lockfiles, package-manager policy, CI action pins, token permissions, SBOMs, and provenance are validated automatically.\n- Publishing and deployment credentials are short-lived and job-scoped where provider support exists.\n- A documented containment, credential-revocation, dependency-rollback, and artifact-rebuild path exists for supply-chain incidents."
+    },
+    {
+      "id": "compliance-aware-communication",
+      "number": 21,
+      "title": "Compliance-aware communication",
+      "markdown": "Messaging systems must distinguish between transactional and marketing communication.\n\nRequirements:\n\n- Transactional and marketing messaging are separated.\n- SMS opt-outs are enforced.\n- Email unsubscribe behavior is enforced where applicable.\n- Consent records are stored.\n- Review-gating is avoided.\n- Communication history is auditable.\n- Privacy retention is configurable where applicable.\n\nDefinition of done:\n\n- Consent captured where needed.\n- Opt-outs enforced.\n- Communication audit entries recorded.\n- Transactional and marketing flows are not mixed."
+    },
+    {
+      "id": "multi-surface-client-architecture",
+      "number": 22,
+      "title": "Multi-surface client architecture",
+      "markdown": "Haiven products are multi-surface systems, not websites with optional wrappers.\n\nA product may expose web, iOS, Android, desktop, integration, automation, and AI surfaces. Those surfaces must share canonical product semantics and contracts while using the interaction model best suited to each platform.\n\nCore rule:\n\n> Native where the platform matters. Shared where product semantics matter. Web where the browser is the better tool.\n\nRequirements:\n\n- Product/domain behavior must remain independent of presentation surfaces.\n- The web application must never become the architectural boundary for canonical product behavior.\n- Web and mobile clients must consume the same stable APIs and canonical contracts.\n- Generated API clients, schemas, domain types/rules, auth semantics, analytics contracts, feature flags, localization semantics, and design tokens should be shared where practical.\n- Platform-specific presentation code should remain platform-specific when forcing reuse would degrade quality.\n- Every product must declare intended client surfaces in `haiven.config.json` as `active`, `planned`, `deferred`, or `not-applicable`.\n- Deferring a surface is a roadmap decision. Architecturally blocking a declared future surface requires an explicit exception.\n- Active web UI must remain responsive from phone through desktop where applicable.\n- Responsive web does not substitute for native mobile architecture.\n\nDefault client shape for user-facing/operator products:\n\n```text\napps/\n  web/\n  mobile/\n\npackages/\n  api-client/\n  domain/\n  schemas/\n  auth/\n  analytics/\n  feature-flags/\n  design-system/\n```\n\nEquivalent names are allowed where existing repo conventions differ; the architectural boundary matters more than folder names.\n\n### Mobile default\n\nExpo + React Native is the default iOS/Android stack.\n\nPrefer native React Native UI for high-frequency operational workflows and platform-sensitive capabilities such as notifications, authentication entry points, camera/QR, deep links, secure storage, biometrics, share sheets, location, app lifecycle/background behavior, and primary navigation.\n\nPrefer one Expo/RN application for iOS and Android. Separate Swift/Kotlin applications require a demonstrated platform need or documented architecture exception.\n\n### Progressive native\n\nHaiven mobile apps should be progressively native.\n\nComplex, low-frequency, browser-native workflows may remain web-backed and be embedded when doing so materially reduces duplication without degrading interaction quality, accessibility, security, navigation, offline/error behavior, or performance.\n\nWebViews are an escape hatch, not the mobile architecture. A WebView-only mobile app is not the Haiven default and requires an explicit architecture exception.\n\n### MVP rule\n\nMVP means reduced scope, not disposable foundations.\n\nA product may initially ship only one surface. It must preserve a credible path to its declared future surfaces without rewriting the product core.\n\nDefinition of done:\n\n- Product/domain behavior is presentation-independent.\n- Shared contracts and semantics are reused where practical.\n- Active surfaces meet their platform UX and accessibility bar.\n- Future declared surfaces are not architecturally blocked.\n- WebViews, when used, are deliberate and bounded.\n- Deep links, auth, analytics, offline/error handling, and observability are addressed where applicable.\n- `haiven check` passes."
+    },
+    {
+      "id": "design-quality-bar",
+      "number": 23,
+      "title": "Design quality bar",
+      "markdown": "## Haiven design system\n\nHaiven products should feel sharp, useful, calm, modern, and trustworthy. They must look like members of one company without becoming visual clones.\n\nThe canonical Haiven green family is defined in the Haiven Labs mark:\n\n- **Deep / infrastructure green:** `color(display-p3 0.070 0.153 0.101)`\n- **Business green:** `color(display-p3 0.126 0.518 0.354)`\n- **Consumer green:** `color(display-p3 0.380 0.690 0.522)`\n\nThese are ordered roles, not a menu of interchangeable accents. `@haiven/design-tokens` must expose semantic roles and compatible sRGB fallbacks; applications consume those roles rather than copying raw palette values.\n\n### Brand-lane assignment\n\n- **Haiven Labs** represents the whole company and uses all three greens deliberately: deep green provides structure and contrast, business green carries active brand energy, and consumer green provides warmth and invitation. It must not read as a fourth product lane.\n- **Developer and infrastructure products**—including Passage and developer tooling—anchor on deep green. Their expression is quiet, secure, precise, and sparing with brighter accents.\n- **Business products**—including Heard—anchor on business green. Their expression is capable, operational, and clear; consumer green may support positive, welcoming, or human moments without replacing the anchor.\n- **Hybrid business/consumer products**—including qurl—anchor on business green and intentionally incorporate consumer green. They should be credible in business workflows while feeling more expressive, approachable, and creative than operational products.\n- **Pure consumer products** anchor on consumer green. Deep and business green remain available for contrast, text, and family recognition, but must not displace the consumer anchor.\n\nProduct-specific colors must never change shared semantic meaning: focus, error, success, disabled, and accessibility behavior remain consistent.\n\n### Shared visual language\n\nUse strong editorial hierarchy, generous negative space, solid surfaces, natural depth, thoughtful contrast, clear controls, and restrained motion. Marketing surfaces should use atmosphere, real product UI, or meaningful human-outcome imagery rather than ornamental grids, generic gradient blobs, glassmorphism, tilted dashboard collages, or developer-demo aesthetics.\n\nEvery user-facing surface requires clear hierarchy, accessible contrast and form labels, visible focus, responsive behavior where web-based, and useful empty, loading, error, populated, and confirmation states where applicable.\n\nRequirements:\n\n- Use `@haiven/design-tokens` semantic roles and the declared product theme; do not introduce local raw palette values.\n- Preserve the assigned green lane in major surfaces, primary actions, and visual emphasis.\n- Use the full three-green family only for Haiven Labs and explicitly approved ecosystem-level surfaces.\n- Keep product personality in imagery, copy, composition, and secondary detail—not by inventing a conflicting color system.\n- No ugly default forms or developer-demo interfaces in production paths.\n- Screenshot-ready layout from the first usable slice.\n\nDefinition of done:\n\n- The feature is usable, polished, and recognizably Haiven.\n- The correct product lane is visually evident without eliminating product personality.\n- The interface is responsive where web-based and platform-appropriate where native.\n- Empty, loading, error, populated, and confirmation states exist where applicable.\n- The design supports public demos or screenshots."
+    },
+    {
+      "id": "open-source-credibility",
+      "number": 24,
+      "title": "Open-source credibility",
+      "markdown": "Haiven products should operate as legitimate open-source products unless explicitly private.\n\nRequirements:\n\n- Local development works without paid vendors.\n- Seed data included where useful.\n- Contributor docs included.\n- CI works locally or has a clear local equivalent.\n- Docker-first development where practical.\n- Self-hosting supported where appropriate.\n- Clear extension points.\n- Stable contracts.\n- Fake providers for local development.\n- No hidden commercial dependency required for the first usable slice.\n\nDefinition of done:\n\n- Local startup documented.\n- Fake providers functional.\n- Seed data validated where applicable.\n- Contributor workflow documented."
+    },
+    {
+      "id": "vertical-slice-delivery",
+      "number": 25,
+      "title": "Vertical slice delivery",
+      "markdown": "Features should be built as complete end-to-end vertical slices.\n\nAvoid:\n\n- building all database tables first\n- building all APIs first\n- building all UIs first\n- giant incomplete architectural layers\n- disconnected scaffolding that cannot prove user value\n\nPreferred approach:\n\n- build one complete capability end-to-end\n- validate operational behavior\n- validate observability\n- validate permissions\n- validate scalability assumptions\n- make the UI feel real\n\nDefinition of done for every slice:\n\n- API implemented.\n- Contract documented.\n- Tests passing.\n- Observability added.\n- Permissions enforced.\n- Events emitted where applicable.\n- Local development supported.\n- Docs updated.\n- UI is usable and polished."
+    },
+    {
+      "id": "ai-agent-contribution-standards",
+      "number": 26,
+      "title": "AI-agent contribution standards",
+      "markdown": "Haiven is intentionally designed for agentic software development.\n\nEvery task given to Codex, Cursor, Claude, ChatGPT, or any other coding agent must preserve the architecture and quality bar.\n\nRequirements:\n\n- Every task includes clear scope.\n- Every task includes acceptance criteria.\n- Every task includes API expectations.\n- Every task includes testing expectations.\n- Every task includes observability requirements.\n- Every task includes permission expectations.\n- Every task includes failure-mode handling.\n- Generated code must remain readable.\n- Generated code must not bypass contracts.\n- Generated code must not invent architecture that conflicts with this policy.\n- New durable directives that change product, UX, architecture, quality, or implementation expectations must be written back into the relevant docs instead of living only in chat context.\n- When user feedback identifies UX confusion or workflow friction, the plan should be updated with concrete interaction requirements before subsequent implementation continues.\n\nPreferred task structure:\n\n- Goal\n- User story\n- Scope\n- Surfaces affected\n- API contract\n- Data model\n- Events emitted\n- Permissions\n- Failure modes\n- Observability\n- Tests required\n- Definition of done"
+    },
+    {
+      "id": "preferred-default-technical-stack",
+      "number": 27,
+      "title": "Preferred default technical stack",
+      "markdown": "This is the default stack unless a product-specific document chooses otherwise.\n\nBackend:\n\n- Go\n- PostgreSQL\n- Redis only when caching, rate limiting, or ephemeral state requires it\n- Internal domain events plus transactional outbox first\n- NATS adapter later when deployment scale justifies it\n- OpenTelemetry\n- Docker-first local development\n- Kubernetes-compatible, but not Kubernetes-required\n\nWeb:\n\n- TypeScript\n- React or Next.js where appropriate\n- Tailwind where appropriate\n- Shared UI tokens where practical\n\nMobile:\n\n- Expo + React Native\n- Progressive-native strategy\n- Shared TypeScript domain/API/schema/auth/analytics packages where runtime-safe\n- WebViews only for bounded browser-native workflows\n- Swift/Kotlin only for demonstrated platform needs or documented exceptions\n\nAPI:\n\n- REST externally\n- OpenAPI contracts\n- Avoid gRPC until a domain is extracted into a separately deployed service\n\nTesting:\n\n- Unit tests\n- Integration tests\n- Contract tests\n- BDD-style scenario tests for critical workflows\n\nInfrastructure:\n\n- Docker-first local development\n- CI/CD from day one\n- GitHub Actions initially"
+    },
+    {
+      "id": "engineering-enforcement-strategy",
+      "number": 28,
+      "title": "Engineering enforcement strategy",
+      "markdown": "These principles are enforced through Haiven Compass and repository controls.\n\nCompass is responsible for:\n\n- vendoring the current Policy and standards\n- generating agent adapters and runtime guidance\n- initializing safe defaults\n- declaring client surfaces and default client architecture\n- enforcing machine-verifiable shared-service, client-architecture, security, and supply-chain rules\n- fleet-wide sync, doctor, and check operations\n\nRepository controls include:\n\n- pull request templates\n- contributor guidelines\n- CI gates\n- required tests\n- schema validation\n- contract validation\n- linting\n- code generation standards\n- architecture reviews\n- automated observability checks where possible\n- required definition of done checklists\n- product-specific implementation plans\n\nHuman judgment still applies to policy rules that cannot be safely automated. Lack of an automated check never weakens the Policy."
+    },
+    {
+      "id": "global-definition-of-done",
+      "number": 29,
+      "title": "Global definition of done",
+      "markdown": "Every production-ready capability in a Haiven product must include:\n\n- Working implementation\n- API contract\n- Schema validation\n- Tests\n- Permission enforcement\n- Tenant isolation where applicable\n- Event emission where applicable\n- Logging\n- Metrics\n- Tracing or trace hooks\n- Audit coverage where applicable\n- Documentation\n- Local development support\n- Failure-mode handling\n- CI validation\n- Responsive, polished UX where web-facing\n- Platform-appropriate, polished UX where native\n- Correct client-surface implementation where user-facing\n- No presentation-layer ownership of canonical product behavior\n\nNo feature is complete without these."
+    }
+  ],
+  "supportingStandards": [
+    {
+      "id": "api-contracts",
+      "path": "docs/standards/api-contracts.md",
+      "title": "API and Contract Standards",
+      "markdown": "Haiven products are API-first and contract-first.\n\n## OpenAPI\n\nPublic APIs should use OpenAPI unless there is a documented exception.\n\nRequirements:\n\n- OpenAPI is the source of truth.\n- Versioned APIs are required.\n- Generated types/clients/stubs should be used where practical.\n- API examples should be documented.\n- Structured machine-readable errors are required.\n- Pagination is required for list endpoints.\n- Idempotency is required where retries or duplicate creation are plausible.\n- Auth and permission behavior must be described.\n- Failure modes must be documented.\n\n## JSON Schema\n\nMajor entities and event payloads should use JSON Schema.\n\nRequirements:\n\n- Schemas are versioned.\n- Breaking changes require new schema versions.\n- Shared schemas live in a dedicated contracts package or clearly named contract location.\n- Validation tests are required.\n- Arbitrary metadata must be intentionally scoped.\n\n## Error shape\n\nErrors should be structured and machine-readable.\n\nRecommended fields:\n\n- `code`\n- `message`\n- `details`\n- `correlation_id`\n- `field_errors` where applicable\n\nDo not return random string errors from production APIs.\n\n## Versioning\n\nDefault API path:\n\n```text\n/api/v1\n```\n\nBreaking changes require:\n\n- new version\n- migration notes\n- compatibility assessment\n- updated client generation\n\n## Definition of done\n\nAPI work is complete only when:\n\n- contract is updated\n- generated code is refreshed where practical\n- implementation matches contract\n- contract tests pass\n- permission behavior is covered\n- failure behavior is documented\n- examples are updated"
+    },
+    {
+      "id": "testing",
+      "path": "docs/standards/testing.md",
+      "title": "Testing Standards",
+      "markdown": "Tests are a first-class deliverable in Haiven products.\n\n## Required test types\n\nUse the test types that match the change:\n\n- unit tests for domain logic\n- integration tests for APIs\n- contract tests for providers and generated clients\n- permission tests for protected workflows\n- tenant isolation tests for tenant-scoped data\n- event emission tests for event-driven behavior\n- failure-mode tests for critical workflows\n- regression tests for bug fixes\n- end-to-end tests for critical user flows\n\n## Test-first expectation\n\nNew behavior should be testable before implementation is considered complete.\n\nAI agents must not treat tests as cleanup work.\n\n## Critical workflow testing\n\nCritical workflows should prove:\n\n- happy path\n- validation failures\n- permission denial\n- tenant isolation\n- provider failure\n- retry behavior where applicable\n- event emission where applicable\n- audit entries where applicable\n- observability hooks where practical\n\n## BDD-style scenarios\n\nUse BDD-style scenarios for multi-step workflows.\n\nExample:\n\n```gherkin\nGiven a user belongs to a tenant\nWhen the user creates a protected resource\nThen the resource is scoped to the tenant\nAnd an audit entry is written\nAnd unauthorized tenants cannot read it\n```\n\n## Definition of done\n\nTesting is complete only when:\n\n- relevant tests exist\n- tests pass locally\n- CI validates tests\n- failure cases are covered\n- contract changes are tested\n- bug fixes include regression tests"
+    },
+    {
+      "id": "observability",
+      "path": "docs/standards/observability.md",
+      "title": "Observability Standards",
+      "markdown": "Every critical Haiven workflow must be observable.\n\n## Required signals\n\nCritical workflows should include:\n\n- structured logs\n- metrics\n- traces or trace hooks\n- correlation IDs\n- health checks\n- readiness checks\n- audit logs where applicable\n- event processing metrics where applicable\n- queue health metrics where applicable\n- provider delivery logs where applicable\n\n## Structured logs\n\nLogs should include:\n\n- correlation ID\n- tenant ID where applicable\n- user ID where safe and appropriate\n- operation name\n- outcome\n- latency where useful\n- error code\n- provider name where applicable\n\nDo not log sensitive data.\n\n## Metrics\n\nUseful metrics may include:\n\n- request count\n- request latency\n- error count\n- provider call count\n- provider failure count\n- queue depth\n- event publish count\n- event retry count\n- job success/failure count\n- workflow completion latency\n\n## Tracing\n\nUse OpenTelemetry where practical.\n\nTrace important boundaries:\n\n- API request\n- database call\n- provider call\n- event publish\n- job execution\n- background worker step\n\n## Health checks\n\nProducts should expose:\n\n- liveness check\n- readiness check\n- dependency checks where practical\n\n## Definition of done\n\nObservability is complete only when:\n\n- critical workflows log useful structured events\n- errors include correlation IDs\n- key metrics exist\n- traces or hooks exist\n- provider/job/event failures are visible\n- sensitive data is not logged"
+    },
+    {
+      "id": "security",
+      "path": "docs/standards/security.md",
+      "title": "Security and Privacy Standards",
+      "markdown": "Trust is a product requirement.\n\nSecurity is always on. It applies to source, dependencies, developer installs,\nCI, artifacts, publication, deployment, runtime behavior, and incident recovery.\nControls fail closed when trust cannot be established.\n\n## Software supply chain\n\nEvery Haiven JavaScript repository must:\n\n- use the ecosystem-pinned Node and pnpm versions\n- pin container base images to reviewed immutable digests\n- use one package manager and one committed lockfile\n- install with a frozen lockfile in CI\n- delay newly published dependency versions\n- reject publisher-trust or provenance downgrades where supported\n- block exotic transitive dependency sources\n- deny dependency lifecycle/build scripts unless the package is explicitly reviewed and allowlisted\n- audit the complete install-time graph, including development dependencies\n- review dependency changes before merge\n- generate a machine-readable SBOM for release artifacts\n- retain enough release evidence to reproduce, investigate, and roll back a compromised build\n\nLockfile integrity proves that installed bytes match the reviewed lockfile. It\ndoes not prove that the reviewed package version is benign, so release-age,\nprovenance, malware detection, review, and script isolation remain mandatory.\n\n## CI and delivery\n\nGitHub Actions must be pinned to immutable full commit SHAs. Workflows must set\nexplicit least-privilege permissions, disable persisted checkout credentials,\nuse bounded timeouts, and keep untrusted pull-request code away from secrets,\nwrite tokens, deployment credentials, and self-hosted runners.\n\nContainer builds must use digest-pinned base images and emit SBOM and provenance\nattestations when the target registry supports OCI referrers.\n\nDo not use `pull_request_target` to build or execute pull-request code. A workflow\nthat genuinely needs elevated privileges must consume a previously reviewed,\nimmutable artifact and must not check out or execute attacker-controlled content.\n\nEnable dependency review, CodeQL or equivalent static analysis, Dependabot\nsecurity and malware alerts, secret scanning, push protection, required status\nchecks, protected branches, and reviewed deployment environments wherever the\nhosting provider supports them.\n\n## Package publication\n\nPublish packages through OIDC trusted publishing with provenance. Do not keep a\nlong-lived npm or other package-registry write token when trusted publishing is\navailable. Scope every package to its owning platform namespace and require\nreview of publication workflow changes.\n\nConsumption through a registry proxy may add quarantine, retention, and rollback,\nbut it does not replace package-manager controls or credential isolation.\n\n## Supply-chain incident response\n\nFor a suspected malicious dependency or workflow compromise:\n\n1. Stop publication and deployment and isolate affected runners and workstations.\n2. Revoke package, source-control, cloud, signing, and deployment credentials that may have been exposed.\n3. Inspect workflow changes, repository persistence, new runners, releases, hooks, and package versions.\n4. Restore a reviewed lockfile and rebuild on clean ephemeral infrastructure.\n5. Verify SBOMs, checksums, attestations, and downstream consumers before resuming delivery.\n6. Record the incident, affected artifacts, rotations, customer impact, and preventive control changes.\n\nSecurity exceptions require an owner, rationale, exact scope, compensating\ncontrols, expiry date, and removal issue. Expired exceptions fail the build.\n\n## Authentication\n\nHaiven products should use Passage for shared identity.\n\nProduction admin surfaces must require authentication.\n\nLocal auth bypasses are allowed only when:\n\n- clearly labeled\n- non-production only\n- impossible to enable accidentally in production\n- compatible with the real auth contract\n\n## Authorization\n\nProducts must enforce:\n\n- tenant boundaries where applicable\n- role checks\n- permission checks\n- least privilege\n- protected routes\n- protected APIs\n\n## Sensitive data\n\nDo not log sensitive data.\n\nSensitive data may include:\n\n- passwords\n- tokens\n- API keys\n- secrets\n- private customer data\n- PII\n- payment data\n- provider credentials\n- internal session material\n\n## Public identifiers\n\nPublic URLs should use opaque tokens or slugs instead of raw UUIDs when appropriate.\n\nInternal IDs should not be exposed unless there is a clear reason.\n\n## Secrets\n\nSecrets must never be committed.\n\nUse environment variables, secret stores, or deployment-specific secret management.\n\n## Webhooks\n\nWebhooks should use:\n\n- signatures\n- replay protection where practical\n- structured payloads\n- versioned contracts\n- idempotent handling\n\n## Audit logging\n\nSensitive actions should write audit entries.\n\nExamples:\n\n- login\n- logout\n- permission changes\n- tenant membership changes\n- provider credential changes\n- export creation\n- destructive actions\n- sensitive admin actions\n\n## Definition of done\n\nSecurity work is complete only when:\n\n- auth is enforced\n- permissions are tested\n- tenant isolation is tested where applicable\n- secrets are not exposed\n- logs are privacy-safe\n- sensitive actions are audited\n- failure modes are safe\n- dependency and workflow policy checks pass\n- the complete install-time graph passes vulnerability and malware gates\n- release artifacts have an SBOM, checksums, and provenance where supported\n- untrusted code cannot reach privileged credentials\n- rollback and credential-revocation procedures remain actionable"
+    },
+    {
+      "id": "local-development",
+      "path": "docs/standards/local-development.md",
+      "title": "Local Development Standards",
+      "markdown": "Haiven products should be easy to run locally.\n\n## Principles\n\nLocal development should be:\n\n- boring\n- documented\n- repeatable\n- Docker-first where practical\n- free of paid vendor requirements\n- compatible with fake providers\n- fast enough for daily use\n\n## Required docs\n\nEvery product repo should document:\n\n- prerequisites\n- bootstrap command\n- run command\n- test command\n- check/lint command\n- database setup\n- migration command\n- seed data command where applicable\n- fake provider behavior\n- environment variables\n- troubleshooting notes\n\n## Fake providers\n\nUse fake providers for local development when real providers are unavailable or expensive.\n\nFake providers should exist for:\n\n- Passage/auth when Passage is unavailable\n- qurl when product is not testing QR rendering itself\n- SMS\n- email\n- AI\n- storage\n- payments\n- POS integrations\n\nFake providers must:\n\n- be clearly labeled\n- not run in production mode\n- preserve the real provider contract\n- be predictable in tests\n\n## Docker\n\nDocker-first does not mean Docker-only.\n\nProducts should support:\n\n- Docker Compose for full local runtime\n- direct app/backend runs where useful\n- clear commands for both paths\n\n## CI parity\n\nLocal checks should approximate CI.\n\nPreferred commands:\n\n```bash\npnpm run check\npnpm run test\npnpm run lint\n```\n\nor product-equivalent commands.\n\n## Definition of done\n\nLocal development is complete only when:\n\n- repo boots from documented commands\n- migrations run from an empty database\n- tests run locally\n- fake providers work\n- required environment variables are documented\n- first-time contributor path is clear"
+    },
+    {
+      "id": "client-architecture",
+      "path": "docs/standards/client-architecture.md",
+      "title": "Haiven Client Architecture Standard",
+      "markdown": "Haiven products are multi-surface systems, not websites with optional wrappers.\n\nThe product core must remain independent of any one presentation surface so web, iOS, Android, desktop, integrations, automations, and AI clients can evolve without reimplementing business capabilities.\n\n## Default architecture\n\nFor product repositories that serve end users or operators:\n\n```text\napps/\n  web/\n  mobile/\n\npackages/\n  api-client/\n  domain/\n  schemas/\n  auth/\n  analytics/\n  feature-flags/\n  design-system/\n```\n\nEquivalent names are allowed when repository conventions differ. The architectural boundary matters more than the exact folder name.\n\n## Surface declaration\n\nEvery product repository must declare client surfaces in `haiven.config.json`:\n\n```json\n{\n  \"clientArchitecture\": {\n    \"mode\": \"multi-surface\",\n    \"webStack\": \"react\",\n    \"mobileStack\": \"expo-react-native\",\n    \"mobileStrategy\": \"progressive-native\",\n    \"surfaces\": {\n      \"web\": \"active\",\n      \"ios\": \"planned\",\n      \"android\": \"planned\"\n    },\n    \"exception\": null\n  }\n}\n```\n\nValid surface states are `active`, `planned`, `deferred`, and `not-applicable`.\n\nA product may defer a surface without compromising its architecture. Deferral is a roadmap decision, not permission to put business logic in the web application.\n\n## Shared product core\n\nPresentation surfaces must share contracts and product semantics wherever practical.\n\nShared code should include:\n\n- generated API clients\n- domain types and domain rules that do not depend on a UI runtime\n- schemas and validation\n- authentication/session interfaces\n- authorization semantics\n- analytics event names and payload contracts\n- feature-flag contracts\n- localization keys and product terminology where practical\n- design tokens\n\nDo not share code merely to maximize line reuse. Platform-specific presentation and interaction code should remain platform-specific.\n\n## Web\n\nReact or Next.js remains the default web stack.\n\nWeb is preferred for:\n\n- dense administration\n- configuration\n- design/editing tools\n- complex reporting and data exploration\n- workflows that benefit from large screens, keyboard/mouse input, or browser conventions\n\nResponsive web remains mandatory where a web surface exists. Responsive web does not replace native mobile architecture.\n\n## Mobile\n\nExpo + React Native is the default iOS/Android stack.\n\nUse native React Native UI first for:\n\n- high-frequency operational workflows\n- notifications and inboxes\n- authentication/session entry points\n- camera and QR workflows\n- share sheets\n- deep links\n- location\n- secure storage\n- biometrics\n- background/app lifecycle behavior\n- platform navigation and platform-sensitive interaction\n\nPrefer one React Native mobile application for iOS and Android. Swift/Kotlin implementations require a documented architecture exception or a demonstrated platform need.\n\n## Progressive native strategy\n\nHaiven mobile applications should be progressively native.\n\nThe mobile shell should be genuinely native where the platform matters while lower-frequency or browser-native workflows may remain web-backed.\n\nWebViews are allowed when all of the following are true:\n\n- the workflow is materially cheaper to share with the web implementation\n- the workflow is not platform-sensitive or latency-sensitive\n- authentication and navigation are integrated cleanly\n- deep links and external navigation are controlled\n- offline/error behavior is deliberate\n- the embedded experience meets accessibility and interaction quality requirements\n- the WebView is not being used to avoid defining a real mobile architecture\n\nA WebView-only mobile application is not the Haiven default.\n\n## API boundary\n\nThe website must never become the product architecture.\n\nWeb and mobile clients should consume the same stable product APIs and shared contracts. Client applications must not directly own canonical business rules that other clients would need to reproduce.\n\nWhen a new capability is introduced, ask:\n\n1. What is the product/domain behavior?\n2. What contract exposes it?\n3. What is shared across clients?\n4. Which presentation surface is best for this workflow?\n5. Does the workflow need platform-native capability?\n\n## MVP rule\n\nMVP means reduced scope, not disposable foundations.\n\nA product may launch web-only, mobile-only, or with only a subset of planned surfaces. The implementation must preserve a credible path to the declared future surfaces without a product-core rewrite.\n\n## Architecture exceptions\n\nExceptions must be explicit in `haiven.config.json` and include:\n\n```json\n{\n  \"reason\": \"Why the default architecture does not fit\",\n  \"owner\": \"Person or team responsible\",\n  \"reviewBy\": \"YYYY-MM-DD\"\n}\n```\n\nExceptions are temporary unless the Policy is changed.\n\n## Definition of done\n\nFor client-facing changes, applicable criteria include:\n\n- product/domain behavior is presentation-independent\n- contracts are updated first when APIs change\n- shared types and schemas are reused instead of duplicated\n- the selected surface is appropriate for the workflow\n- platform-sensitive mobile behavior is native\n- WebViews, when used, are intentional and bounded\n- deep links, auth, offline/error handling, accessibility, analytics, and observability are covered\n- future declared surfaces are not architecturally blocked\n- `haiven check` passes"
+    }
+  ],
+  "agentInstructions": "These instructions apply to Codex, Cursor, Claude, ChatGPT, and any other AI coding agent working on Haiven repositories.\n\nAgents must follow the generated Haiven Policy and the structured Compass policy that produces it.\n\nDo not optimize for speed by bypassing architecture.\n\nDo not generate broad scaffolding that cannot be tested.\n\nDo not silently invent product rules.\n\n---\n\n## Before writing code\n\nRead:\n\n1. `HAIVEN_POLICY.md`\n2. `PRODUCT_REGISTRY.md`\n3. `SHARED_SERVICES.md`\n4. `docs/standards/client-architecture.md` when client/UI work is involved\n5. The product-specific docs for the target repo\n6. The active slice or implementation plan\n\nIf the target repo has its own policy or plan, follow the stricter rule.\n\nIf rules conflict, stop and document the conflict.\n\n---\n\n## Required task shape\n\nEvery implementation task should include:\n\n- Goal\n- User story\n- Scope\n- Non-goals\n- Surfaces affected\n- API contract\n- Data model\n- Events emitted\n- Permissions\n- Failure modes\n- Observability\n- Tests required\n- Definition of done\n\nIf the task does not include these, infer the smallest safe version and document the assumptions.\n\n---\n\n## Build vertical slices\n\nDo not build disconnected layers.\n\nA valid slice should include enough of the following to prove value:\n\n- data model\n- migration\n- API contract\n- API implementation\n- domain logic\n- permissions\n- events where applicable\n- tests\n- UI where applicable\n- observability\n- documentation\n- local development support\n\nAvoid:\n\n- building all tables first\n- building all APIs first\n- building all UIs first\n- creating unused abstractions\n- creating fake completeness\n\n---\n\n## Contract-first behavior\n\nWhen changing an API:\n\n1. Update OpenAPI first.\n2. Update JSON Schema contracts where applicable.\n3. Regenerate types/clients/stubs where practical.\n4. Update implementation.\n5. Update tests.\n6. Update docs.\n\nDo not add undocumented API behavior.\n\nDo not return ad hoc error shapes.\n\nDo not bypass generated types when generated types exist.\n\n---\n\n## Multi-surface client architecture\n\nHaiven products are multi-surface systems, not websites with optional wrappers.\n\nFor client work:\n\n- Keep canonical product/domain behavior independent of presentation.\n- Never make the web application the architectural boundary for a product capability.\n- Use the same stable APIs and canonical contracts across web, mobile, integrations, automations, and future clients.\n- Reuse generated API clients, domain types/rules, schemas, auth semantics, analytics contracts, feature flags, and design tokens where practical.\n- Do not force presentation-code reuse when platform-specific UI produces a better result.\n- Respect `clientArchitecture.surfaces` in `haiven.config.json`.\n- Responsive web is required for active web surfaces, but it is not a substitute for mobile architecture.\n- Expo + React Native is the default iOS/Android stack.\n- Prefer native React Native UI for high-frequency operational workflows and platform-sensitive capabilities such as notifications, auth entry points, camera/QR, deep links, secure storage, biometrics, share sheets, location, app lifecycle, and primary navigation.\n- Use WebViews only for deliberate, bounded browser-native workflows. A WebView-only app requires an explicit architecture exception.\n- MVP means reduced scope, not disposable foundations. Deferred surfaces must remain feasible without rewriting the product core.\n\nCore rule: native where the platform matters, shared where product semantics matter, web where the browser is the better tool.\n\n---\n\n## Shared service rules\n\nUse Passage for shared identity.\n\nUse qurl for QR generation.\n\nShared-service ownership is an implementation boundary, not permission to expose the service as part of a consumer product's UX.\n\nConsumer products must own their complete branded customer journey. Do not put Passage, qurl, provider, sandbox, adapter, hosted-service, or other infrastructure names in consumer-facing copy, controls, errors, screens, or URLs unless the user explicitly requires that disclosure. Use provider-neutral interfaces and routes in consumer code; keep provider names inside adapters, configuration, internal contracts, and operator documentation.\n\nDo not implement product-local replacements for shared services unless:\n\n- the shared service does not exist yet\n- the local replacement is a fake/test adapter\n- the adapter contract matches the intended shared service\n- the temporary decision is documented\n\n---\n\n## Testing rules\n\nEvery meaningful change needs tests.\n\nRequired tests depend on the change, but may include:\n\n- unit tests\n- integration tests\n- contract tests\n- permission tests\n- tenant isolation tests\n- failure-mode tests\n- event emission tests\n- regression tests\n- end-to-end tests for critical flows\n\nDo not leave tests as TODOs.\n\nIf a test cannot be written yet, document exactly why and what must change.\n\n---\n\n## Observability rules\n\nCritical workflows need:\n\n- structured logs\n- correlation IDs\n- metrics\n- tracing or trace hooks\n- health/readiness checks where applicable\n- provider failure visibility\n- event failure visibility\n\nDo not add invisible background behavior.\n\nIf a job can fail, operators need a way to know.\n\n---\n\n## Security rules\n\nNever commit secrets.\n\nNever log sensitive data.\n\nNever expose raw internal IDs in public URLs when opaque tokens or slugs are more appropriate.\n\nAlways enforce tenant and permission boundaries.\n\nLocal bypasses must be impossible to enable in production mode.\n\nTreat software supply-chain security as part of every change. Preserve the\nrepository's pinned package manager, committed lockfile, lifecycle-script\nallowlist, release-age and provenance policy, frozen CI installs, immutable\nGitHub Action pins, least-privilege permissions, dependency gates, SBOMs, and\nartifact provenance. Do not add a dependency, action, registry, install script,\npublishing token, or CI secret exposure without reviewing its trust boundary.\n\nUntrusted pull-request code must never run with secrets, write-capable tokens,\ndeployment credentials, package publication credentials, or self-hosted runners.\nIf a required tool cannot meet the baseline, document a narrow, owned,\ntime-bounded exception and a removal date; never weaken a control silently.\n\n---\n\n## UX rules\n\nDo not ship developer-looking production UI.\n\nUser-facing and admin-facing surfaces need:\n\n- responsive layouts where web-based\n- platform-appropriate native interaction where native\n- polished spacing and typography\n- useful empty states\n- useful loading states\n- useful error states\n- accessible labels and contrast\n- clear interaction states\n\nRegistration, login, recovery, and account-management screens must read as native parts of the consumer product, even when a shared Haiven service performs the underlying operation.\n\nThe first usable slice should be screenshot-ready.\n\n---\n\n## Documentation rules\n\nDurable decisions must be written into docs.\n\nIf the user gives a new instruction that changes product, UX, architecture, quality, or implementation expectations, update one of:\n\n- Haiven Policy\n- product-specific plan\n- active slice doc\n- API contract\n- README\n- architecture doc\n\nDo not leave durable product decisions only in chat history.\n\n---\n\n## Commit behavior\n\nKeep commits focused.\n\nPrefer small, reviewable changes.\n\nCommit messages should clearly state the product capability or standard changed.\n\nGenerated code should be separated from hand-written logic where practical.\n\n---\n\n## Done means done\n\nA task is not complete unless:\n\n- implementation works\n- contracts are updated\n- tests pass\n- docs are updated\n- local development still works\n- failure modes are handled\n- observability exists where needed\n- UI is polished where user-facing\n- the correct client surface is used where applicable\n- future declared surfaces remain feasible\n- `haiven check` passes",
+  "runtime": {
+    "changeTypes": [
+      "domain logic",
+      "API contract",
+      "workflow",
+      "eventing",
+      "auth/permissions",
+      "tenant isolation",
+      "provider integration",
+      "UI/UX"
+    ],
+    "nonNegotiables": [
+      "API-first.",
+      "Contract-first.",
+      "Test-first.",
+      "Modular monolith first unless explicitly documented otherwise.",
+      "Build vertical slices, not disconnected scaffolding.",
+      "Use Passage for shared auth/identity.",
+      "Use qurl for QR generation.",
+      "Do not bypass tenant, role, permission, security, or software supply-chain boundaries.",
+      "Do not ship developer-demo UI for production surfaces.",
+      "Update durable docs when product, architecture, UX, or quality rules change."
+    ],
+    "testCoverage": [
+      "Unit tests for deterministic logic and validation.",
+      "Integration tests for service, database, provider, and workflow behavior.",
+      "Contract tests when API/event contracts change.",
+      "Permission and tenant-isolation tests for protected behavior.",
+      "Failure-mode tests for critical workflows."
+    ],
+    "sharedServiceBoundaries": [
+      "Use Passage for shared identity/session/account behavior.",
+      "Use qurl for QR generation and rendering.",
+      "Use one canonical public browser origin per environment for identity flows; Redirect aliases before issuing OAuth, session, CSRF, PKCE, or state cookies.",
+      "Derive or validate OAuth callbacks, CORS, and branded return URLs against the configured origin; never use an untrusted request host to select a callback.",
+      "Temporary local adapters are only for documented fake/test/offline use."
+    ],
+    "completionChecklist": [
+      "Contracts updated first when behavior changes.",
+      "Tests added and passing.",
+      "Permissions and tenant boundaries enforced.",
+      "Failure handling and observability included.",
+      "Docs updated for durable decisions.",
+      "Supply-chain policy, dependency audit, immutable CI action, least-privilege credential, SBOM, and provenance checks pass."
+    ]
+  },
+  "automation": {
+    "clientArchitecture": {
+      "defaultMode": "multi-surface",
+      "defaultWebStack": "react",
+      "defaultMobileStack": "expo-react-native",
+      "defaultMobileStrategy": "progressive-native",
+      "disallowedMobileStrategies": ["webview-only"],
+      "validSurfaceStates": [
+        "active",
+        "planned",
+        "deferred",
+        "not-applicable"
+      ],
+      "mobileAppPath": "apps/mobile",
+      "requiredMobileDependencies": [
+        "expo",
+        "react-native"
+      ],
+      "webviewDependency": "react-native-webview"
+    },
+    "supplyChain": {
+      "nodeVersion": "22.23.2",
+      "pnpmVersion": "11.22.0",
+      "minimumReleaseAge": 1440,
+      "minimumReleaseAgeStrict": true,
+      "minimumReleaseAgeIgnoreMissingTime": false,
+      "trustPolicy": "no-downgrade",
+      "trustLockfile": false,
+      "blockExoticSubdeps": true,
+      "strictDepBuilds": true
+    },
+    "generatedArtifacts": {
+      "policyDocument": "HAIVEN_POLICY.md",
+      "policySkill": ".haiven/skills/haiven-policy/SKILL.md",
+      "policyHook": ".haiven/hooks/haiven-policy-check.py",
+      "legacyArtifacts": [
+        "HAIVEN_CONSTITUTION.md",
+        ".haiven/HAIVEN_CONSTITUTION.md",
+        ".haiven/skills/haiven-constitution",
+        ".haiven/hooks/haiven-constitution-check.py"
+      ]
+    },
+    "checks": {
+      "clientArchitecture": {
+        "sectionId": "multi-surface-client-architecture",
+        "codes": {
+          "missingArchitecture": "HAIVEN-CLIENT-001",
+          "invalidMode": "HAIVEN-CLIENT-002",
+          "invalidSurface": "HAIVEN-CLIENT-003",
+          "invalidMobileStack": "HAIVEN-CLIENT-004",
+          "webviewOnly": "HAIVEN-CLIENT-005",
+          "missingMobileApp": "HAIVEN-CLIENT-006",
+          "invalidMobileApp": "HAIVEN-CLIENT-007",
+          "unboundedWebview": "HAIVEN-CLIENT-008",
+          "missingWebApp": "HAIVEN-CLIENT-009",
+          "missingSharedCore": "HAIVEN-CLIENT-010"
+        }
+      },
+      "supplyChain": {
+        "sectionId": "security-and-privacy"
+      }
+    }
+  }
+}

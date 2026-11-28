@@ -1,0 +1,24 @@
+{
+  "name": "@haiven/design-tokens",
+  "version": "0.1.0",
+  "description": "Framework-neutral Haiven design tokens for web and native products.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": [
+    "./src/tokens.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./css": "./src/tokens.css",
+    "./tokens.json": "./src/tokens.json"
+  },
+  "scripts": {
+    "test": "node --test ./tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+.git
+.codex
+.haiven
+node_modules
+apps/hosted/node_modules
+apps/hosted/.next
+packages/*/dist
+*.tsbuildinfo
+.env
+tmp

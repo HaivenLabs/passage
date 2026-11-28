@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" fill="none">
+  <title>Passage mark 4, passage</title>
+  <g fill="none" stroke="#17372F" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="2.6">
+<defs><mask id="door"><rect width="320" height="340" fill="#fff"/><polygon points="160,118 191.18,136 191.18,172 176,180.76 176,228 144,228 144,180.76 128.82,172 128.82,136" fill="#000"/></mask></defs>
+<g mask="url(#door)">
+<polygon points="45.68,102 160,36 274.32,102 160,168" fill="#64A48E"/>
+<polygon points="274.32,102 274.32,234 160,300 160,168" fill="#027A64"/>
+<polygon points="160,300 45.68,234 45.68,102 160,168" fill="#17372F"/>
+<polygon points="85.52,125 160,82 234.48,125 160,168" fill="#64A48E"/>
+<polygon points="234.48,125 234.48,211 160,254 160,168" fill="#027A64"/>
+<polygon points="160,254 85.52,211 85.52,125 160,168" fill="#17372F"/>
+</g>
+<polygon points="160,118 191.18,136 191.18,172 176,180.76 176,228 144,228 144,180.76 128.82,172 128.82,136" fill="none"/>
+  </g>
+</svg>

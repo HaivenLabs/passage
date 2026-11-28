@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://haiven.com/schemas/passage/config.v1.json",
+  "title": "Passage configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "environment": { "type": "string", "enum": ["development", "test", "production"] },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "database_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "http_addr": { "type": "string", "minLength": 1 },
+    "hosted_url": { "type": "string", "format": "uri" },
+    "hosted_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "public_url": { "type": "string", "format": "uri" },
+    "database_url": { "type": "string", "minLength": 1 },
+    "cookie_name": { "type": "string", "minLength": 1 },
+    "cookie_secure": { "type": "boolean" },
+    "cookie_domain": { "type": "string" },
+    "session_ttl": { "type": "string", "pattern": "^[0-9]+(s|m|h|d)$" },
+    "email_provider": { "type": "string", "enum": ["fake", "smtp"] },
+    "enable_dev_email_api": { "type": "boolean", "default": false },
+    "fake_email_dir": { "type": "string" },
+    "smtp_url": { "type": "string", "format": "uri" },
+    "smtp_from": { "type": "string", "minLength": 3 },
+    "smtp_timeout": { "type": "string", "pattern": "^[0-9]+(s|m)$" },
+    "rate_limit_backend": { "type": "string", "enum": ["memory", "postgres"] },
+    "trusted_proxy_cidrs": { "type": "array", "items": { "type": "string" } },
+    "idempotency_secret": { "type": "string", "minLength": 32 },
+    "event_webhook_url": { "type": "string", "format": "uri" },
+    "event_webhook_secret": { "type": "string", "minLength": 24 },
+    "outbox_batch_size": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 100 },
+    "bind_address": { "type": "string", "default": "127.0.0.1" },
+    "heard_callback_uris": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "minItems": 1
+    },
+    "qurl_callback_uris": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "minItems": 1
+    },
+    "provider_configuration_token": { "type": "string", "minLength": 32 },
+    "log_level": { "type": "string", "enum": ["debug", "info", "warn", "error"] },
+    "log_format": { "type": "string", "enum": ["text", "json"] }
+  },
+  "required": [
+    "environment",
+    "http_addr",
+    "public_url",
+    "database_url",
+    "cookie_name",
+    "email_provider",
+    "rate_limit_backend"
+  ]
+}

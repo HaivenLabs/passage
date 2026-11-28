@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://passage.haivenlabs.com/contracts/events/access-events.v1.schema.json",
+  "type": "object",
+  "required": ["event_id", "type", "version", "occurred_at", "data"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "type": {
+      "enum": [
+        "user.email_verified",
+        "organization.created",
+        "membership.created",
+        "membership.role_changed",
+        "membership.removed",
+        "product_access.granted",
+        "product_access.revoked",
+        "authorization_code.issued",
+        "authorization_code.exchanged"
+      ]
+    },
+    "version": { "const": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "organization_id": { "type": ["string", "null"], "format": "uuid" },
+    "data": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
+}

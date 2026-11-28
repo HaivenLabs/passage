@@ -1,0 +1,21 @@
+packages:
+  - packages/*
+  - apps/hosted
+allowBuilds:
+  # Vitest's reviewed bundler binary selector; required for test execution.
+  esbuild: true
+blockExoticSubdeps: true
+
+# Supply-chain policy: installs must age before entering the graph, reject
+# trust downgrades and exotic sources, and run only explicitly reviewed builds.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustLockfile: false
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 525600
+strictDepBuilds: true
+# This historical @types/node lock entry predates pnpm's provenance metadata;
+# retain it temporarily while the hosted type stack is upgraded.
+trustPolicyExclude:
+  - undici-types@6.21.0

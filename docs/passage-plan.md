@@ -4,6 +4,11 @@ Version: 1
 
 Passage is the Haiven Labs registration, identity, authentication, authorization, account, organization, and product access platform.
 
+Security is an always-on product requirement. Passage must fail closed around
+identity, tenant, permission, credential, dependency, and deployment
+boundaries; every change must preserve the supply-chain policy in
+[`docs/supply-chain-security.md`](supply-chain-security.md).
+
 It exists so qurl, Heard, and future Haiven products can share one customer identity foundation without every product rebuilding signup, login, teams, roles, invitations, sessions, product access, or account recovery.
 
 The product goal is simple: one Haiven account, many Haiven products, no extra friction.
@@ -137,7 +142,7 @@ The MVP should prove Passage can power both qurl and Heard without slowing eithe
 
 - Enterprise SSO
 - SCIM provisioning
-- Social login
+- Social providers after the Google platform slice; see `external-identity-plan.md`
 - Passkeys
 - MFA
 - Fine-grained policy language
@@ -201,6 +206,7 @@ Passage should eventually cover the meaningful ZITADEL-style identity platform s
 - GitHub login
 - Microsoft login
 - Apple login later
+- LinkedIn login
 - SAML identity provider support
 - OIDC identity provider support
 - Enterprise SSO mapping
@@ -612,6 +618,12 @@ A developer can run Passage, qurl, and Heard locally. A user can register once t
 - advanced policies
 - CLI
 - Terraform provider
+
+Google external identity is now the first provider slice. Passage integrations
+must be headless and application-branded: Heard owns every normal customer-facing
+sign-in, sign-up, error, and organization-onboarding screen. See
+`docs/external-identity-plan.md` for the provider sequence and remaining
+white-label onboarding acceptance criteria.
 
 ## 22. Non-goals for the First Release
 

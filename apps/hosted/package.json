@@ -1,0 +1,26 @@
+{
+  "name": "@haiven/passage-hosted",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@haiven/design-tokens": "workspace:*",
+    "next": "16.3.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "jsdom": "25.0.1",
+    "typescript": "5.8.3",
+    "vitest": "3.2.6"
+  }
+}

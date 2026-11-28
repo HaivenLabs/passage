@@ -26,7 +26,17 @@ go.work.sum
 
 # env file
 .env
+.env.*
+!.env.example
 
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# JavaScript workspace artifacts
+node_modules/
+.pnpm-store/
+dist/
+*.tsbuildinfo
+.cache/
+.next/
