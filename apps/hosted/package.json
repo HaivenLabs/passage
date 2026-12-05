@@ -12,12 +12,12 @@
   "dependencies": {
     "@haiven/design-tokens": "workspace:*",
     "next": "16.3.1",
-    "react": "19.1.0",
+    "react": "19.3.1",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@types/node": "22.15.21",
-    "@types/react": "19.1.6",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.1.5",
     "jsdom": "25.0.1",
     "typescript": "5.8.3",
